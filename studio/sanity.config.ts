@@ -1,4 +1,3 @@
-import process from 'node:process';
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
@@ -9,8 +8,12 @@ import { deskStructure } from './deskStructure';
 const singletonTypes = new Set(['siteSettings']);
 const singletonActions = new Set(['publish', 'discardChanges', 'restore']);
 
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'mpms-local';
-const dataset = process.env.SANITY_STUDIO_DATASET || 'production';
+const viteEnv = import.meta.env;
+const nodeEnv = typeof process !== 'undefined' ? process.env : undefined;
+
+const projectId =
+  viteEnv?.SANITY_STUDIO_PROJECT_ID || nodeEnv?.SANITY_STUDIO_PROJECT_ID || 'mpms-local';
+const dataset = viteEnv?.SANITY_STUDIO_DATASET || nodeEnv?.SANITY_STUDIO_DATASET || 'production';
 
 export default defineConfig({
   name: 'mpms-studio',
