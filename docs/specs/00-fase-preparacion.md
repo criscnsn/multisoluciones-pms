@@ -1,4 +1,4 @@
-# Especificación Fase 0 — Preparación, Repositorio, Sanity Studio y Migrador CSV
+# Especificación Fase 0: Preparación, Repositorio, Sanity Studio y Migrador CSV
 
 ## 1. Objetivo de la Fase
 Dejar lista y verificada la infraestructura base del proyecto **Multisoluciones Plafones y Muros del Sur** antes de construir la interfaz pública:
@@ -58,7 +58,7 @@ Dejar lista y verificada la infraestructura base del proyecto **Multisoluciones 
 
 ---
 
-## 4. Criterios de Aceptación Verificables (Definition of Done — Fase 0)
+## 4. Criterios de Aceptación Verificables (Definition of Done - Fase 0)
 
 - [x] **DoD-01 (Higiene Git):** `.gitignore` existe antes de `git init`. Al ejecutar `git status`, no aparecen `idea/`, `Productos_MPYMDS.csv`, ningún `*.ndjson` ni archivos `.env`.
 - [x] **DoD-02 (Logo reubicado):** `web/public/logo_mpms.png` existe y la carpeta `public/` suelta de la raíz fue eliminada.

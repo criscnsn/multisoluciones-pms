@@ -6,13 +6,12 @@ export const SiteSettingsSchema = z
     address: z.string().min(1),
     whatsappNumber: z.string().min(10),
     phoneDisplay: z.string().min(7),
-    billingEmail: z.string().email(),
+    billingEmail: z.string().email().optional(),
     businessHours: z.string().min(1),
     coverageAreas: z.array(z.string().min(1)).min(1),
     brands: z.array(z.string().min(1)).default([]),
     portfolioPdfUrl: z.string().url().optional(),
     googleMapsUrl: z.string().url().optional(),
-    wazeUrl: z.string().url().optional(),
     facebookUrl: z.string().url().optional(),
   })
   .strict();

@@ -17,7 +17,7 @@ const dataset = viteEnv?.SANITY_STUDIO_DATASET || nodeEnv?.SANITY_STUDIO_DATASET
 
 export default defineConfig({
   name: 'mpms-studio',
-  title: 'Panel MPMS — Multisoluciones Plafones y Muros del Sur',
+  title: 'Panel MPMS: Multisoluciones Plafones y Muros del Sur',
   projectId,
   dataset,
   plugins: [

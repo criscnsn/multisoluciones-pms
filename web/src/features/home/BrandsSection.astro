@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import logoPanelRey from '../../assets/logo-panel-rey.png';
+import Container from '../../components/ui/Container.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+
+interface BrandItem {
+  name: string;
+  specialty: string;
+}
+
+const catalogBrands: BrandItem[] = [
+  { name: 'USG Tablaroca / Durock', specialty: 'Tableros de yeso y cemento' },
+  { name: 'Armstrong', specialty: 'Plafones acústicos y suspensión' },
+  { name: 'Owens Corning', specialty: 'Aislamiento térmico y acústico' },
+  { name: 'Capsa', specialty: 'Pastas lisas y masillas' },
+  { name: 'Pinturas Doal', specialty: 'Recubrimientos e impermeabilizantes' },
+  { name: 'DeWalt', specialty: 'Herramienta eléctrica y accesorios' },
+  { name: 'Truper', specialty: 'Herramienta manual de instalación' },
+];
+---
+
+<section
+  aria-labelledby="heading-marcas"
+  class="w-full bg-[var(--color-surface)] py-[var(--section-padding-y)] border-b border-[var(--color-border)]"
+>
+  <Container>
+    <div id="heading-marcas">
+      <SectionHeader
+        eyebrow="Calidad Certificada para Obra"
+        title="Marcas Comercializadas"
+        subtitle="Suministramos sistemas constructivos originales y herramientas de fabricantes reconocidos en México."
+      />
+    </div>
+
+    <div
+      class="mt-8 grid grid-cols-1 lg:grid-cols-12 border-t border-l border-[var(--color-border)]"
+    >
+      <!-- Marca principal destacada con logotipo oficial -->
+      <div
+        class="lg:col-span-5 p-6 sm:p-8 border-r border-b border-[var(--color-border)] bg-[var(--color-surface-muted)] flex flex-col justify-between gap-6"
+      >
+        <div class="space-y-4">
+          <p class="m-0 text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+            Línea Principal en Sistemas Ligeros
+          </p>
+          <div
+            class="inline-block bg-[var(--color-surface)] border border-[var(--color-border)] px-5 py-3.5"
+          >
+            <Image
+              src={logoPanelRey}
+              alt="Logotipo oficial de Panel Rey"
+              width={260}
+              height={75}
+              loading="lazy"
+              class="h-12 sm:h-14 w-auto object-contain"
+            />
+          </div>
+          <p class="m-0 text-sm leading-relaxed text-[var(--color-text)]">
+            Comercializamos la línea completa de paneles de yeso Light-Rey, RH, RF, Glass Rey,
+            compuestos Ready-Mix, Base-Coat, Perfacinta y perfiles galvanizados para muro y plafón.
+          </p>
+        </div>
+
+        <a
+          href="/materiales"
+          class="inline-flex items-center gap-1.5 min-h-[var(--touch-min)] text-sm font-bold text-[var(--color-brand-primary)] no-underline hover:underline"
+        >
+          <span>Consultar productos Panel Rey en catálogo</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <!-- Grilla tipográfica recta de marcas complementarias del catálogo -->
+      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4">
+        {
+          catalogBrands.map((brand) => (
+            <div class="p-4 sm:p-5 border-r border-b border-[var(--color-border)] flex flex-col justify-center gap-1 bg-[var(--color-surface)]">
+              <p class="m-0 text-sm sm:text-base font-bold text-[var(--color-brand-primary)] leading-snug">
+                {brand.name}
+              </p>
+              <p class="m-0 text-xs text-[var(--color-text-muted)] leading-snug">
+                {brand.specialty}
+              </p>
+            </div>
+          ))
+        }
+
+        <a
+          href="/materiales"
+          class="p-4 sm:p-5 border-r border-b border-[var(--color-border)] flex flex-col justify-center gap-1 bg-[var(--color-surface)] no-underline hover:bg-[var(--color-surface-muted)] active:bg-[var(--color-surface-active)] transition-colors duration-100"
+        >
+          <span class="text-sm font-bold text-[var(--color-brand-primary)] leading-snug">
+            Ver catálogo completo &rarr;
+          </span>
+          <span class="text-xs text-[var(--color-text-muted)] leading-snug">
+            Más de 220 materiales activos
+          </span>
+        </a>
+      </div>
+    </div>
+  </Container>
+</section>

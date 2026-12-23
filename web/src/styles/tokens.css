@@ -1,22 +1,71 @@
 :root {
-  /* Paleta semántica base (se refinará en Fase 1 extrayendo valores exactos de logo_mpms.png) */
-  --color-brand-primary: #0f3a6d;
-  --color-brand-primary-hover: #0a294e;
-  --color-brand-primary-active: #071d38;
+  /* ==========================================================================
+   * PALETA SEMÁNTICA INSTITUCIONAL (extraída de logo_mpms.png + contraste AA)
+   * Prohibido usar códigos hexadecimales fuera de este archivo.
+   * ========================================================================== */
 
-  --color-brand-accent: #c81e1e;
-  --color-brand-accent-hover: #a51717;
-  --color-brand-accent-active: #821111;
+  /* Azul institucional (taladro del logo: #002863 -> contraste 14.15:1 sobre blanco) */
+  --color-brand-primary: #002863;
+  --color-brand-primary-hover: #001d4a;
+  --color-brand-primary-active: #001230;
 
+  /* Rojo institucional accesible para botones y texto (contraste 5.9:1 AA con blanco) */
+  --color-brand-accent: #c81010;
+  --color-brand-accent-hover: #a60d0d;
+  --color-brand-accent-active: #850a0a;
+
+  /* Rojo puro del marco del logo (#fe0101 -> 4.02:1 >= 3:1; SOLO para líneas/bordes estructurales) */
+  --color-brand-accent-rule: #fe0101;
+
+  /* Superficies neutras y velos oscuros de contraste */
   --color-surface: #ffffff;
-  --color-surface-muted: #f4f5f7;
-  --color-border: #d8dce2;
+  --color-surface-muted: #f3f4f6;
+  --color-surface-active: #e5e7eb;
+  --color-surface-dark: #0a1628;
+  --color-surface-dark-muted: #12223d;
+  --color-hero-overlay-solid: rgba(10, 22, 40, 0.88);
+  --color-hero-overlay-mid: rgba(10, 22, 40, 0.68);
+  --color-hero-overlay-fade: rgba(10, 22, 40, 0.28);
 
+  /* Bordes y líneas divisoras (retícula industrial 1px) */
+  --color-border: #d5dae2;
+  --color-border-strong: #14181f;
+  --color-border-on-dark: #243859;
+
+  /* Tipografía */
   --color-text: #14181f;
   --color-text-muted: #4b5563;
+  --color-text-inverse: #ffffff;
+  --color-text-inverse-muted: #cbd5e1;
 
-  /* Geometría estricta industrial */
+  /* ==========================================================================
+   * PLATAFORMAS EXTERNAS OFICIALES (3 estados explícitos + contraste WCAG AA)
+   * ========================================================================== */
+
+  /* WhatsApp (contraste con texto blanco >= 5.02:1 AA) */
+  --color-platform-whatsapp: #15803d;
+  --color-platform-whatsapp-hover: #116932;
+  --color-platform-whatsapp-active: #0d5227;
+  --color-platform-whatsapp-text: #ffffff;
+
+  /* Facebook (contraste con texto blanco >= 5.16:1 AA) */
+  --color-platform-facebook: #1666d1;
+  --color-platform-facebook-hover: #1254ad;
+  --color-platform-facebook-active: #0e428a;
+  --color-platform-facebook-text: #ffffff;
+
+  /* Google Maps (superficie clara + pin oficial multicolor, contraste texto >= 15:1) */
+  --color-platform-maps: #ffffff;
+  --color-platform-maps-border: #cbd5e1;
+  --color-platform-maps-hover: #f1f5f9;
+  --color-platform-maps-active: #e2e8f0;
+  --color-platform-maps-text: #0f172a;
+
+  /* Geometría estricta (0px en tarjetas/botones; máx 2px en inputs nativos) */
   --radius-none: 0px;
   --radius-input: 2px;
-  --container-max-width: 80rem;
+
+  /* Ergonomía táctil y espaciados verticales de sección */
+  --touch-min: 2.75rem; /* 44px mínimo obligatorio */
+  --section-padding-y: clamp(2.75rem, 5vw, 4.75rem);
 }

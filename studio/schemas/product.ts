@@ -117,7 +117,7 @@ export const productType = defineType({
     }),
     defineField({
       name: 'weightKg',
-      title: 'Peso unitario (kg — opcional)',
+      title: 'Peso unitario (kg, opcional)',
       description:
         'Peso en kilogramos (hasta 5 decimales para tornillería). Déjalo vacío si no aplica.',
       type: 'number',
@@ -143,7 +143,7 @@ export const productType = defineType({
     }),
     defineField({
       name: 'variants',
-      title: 'Variantes (calibre, espesor, medida — opcional)',
+      title: 'Variantes (calibre, espesor, medida - opcional)',
       description:
         'Úsalo si deseas mostrar una tabla comparativa de medidas o calibres dentro de esta misma ficha.',
       type: 'array',
@@ -222,7 +222,7 @@ export const productType = defineType({
     }),
     defineField({
       name: 'datasheet',
-      title: 'Ficha técnica del fabricante (PDF — opcional)',
+      title: 'Ficha técnica del fabricante (PDF, opcional)',
       description: 'Si no hay PDF cargado, el botón de descarga no se mostrará en la web.',
       type: 'file',
       options: {

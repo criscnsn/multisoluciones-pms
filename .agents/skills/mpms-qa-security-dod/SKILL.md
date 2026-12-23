@@ -13,7 +13,7 @@ description: Controles de seguridad HTTP, sanitización de enlaces, manejo segur
    - Toda cadena interpolada en enlaces `[https://wa.me/](https://wa.me/)<numero>?text=...` o en el parámetro `?q=` debe limpiarse y codificarse con `encodeURIComponent()`.
    - Usar únicamente el número principal de cotizaciones definido en `web/src/config/company.ts`.
 3. **Enlaces externos seguros:**
-   - Todo enlace externo (WhatsApp, Facebook, Google Maps, Waze, PDFs externos) debe llevar `target="_blank" rel="noopener noreferrer"`.
+   - Todo enlace externo (WhatsApp, Facebook, Google Maps, PDFs externos) debe llevar `target="_blank" rel="noopener noreferrer"`.
 4. **Cabeceras HTTP (`web/public/_headers` para Cloudflare Pages):**
    - Configurar: `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` y `Referrer-Policy: strict-origin-when-cross-origin`.
 5. **Higiene de Git y secretos:**

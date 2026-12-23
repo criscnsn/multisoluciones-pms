@@ -1,0 +1,66 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  headingLevel?: 'h1' | 'h2';
+}
+
+const { eyebrow, title, subtitle, headingLevel: Heading = 'h2' } = Astro.props;
+---
+
+<div class="mpms-section-header">
+  <div class="mpms-section-header__copy">
+    {eyebrow && <p class="mpms-section-header__eyebrow">{eyebrow}</p>}
+    <Heading class="mpms-section-header__title">{title}</Heading>
+    {subtitle && <p class="mpms-section-header__subtitle">{subtitle}</p>}
+  </div>
+  {
+    Astro.slots.has('action') && (
+      <div class="mpms-section-header__action">
+        <slot name="action" />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .mpms-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mpms-section-header__copy {
+    max-width: 46rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--color-brand-accent-rule);
+  }
+
+  .mpms-section-header__eyebrow {
+    margin: 0 0 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .mpms-section-header__title {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-brand-primary);
+  }
+
+  .mpms-section-header__subtitle {
+    margin: 0.5rem 0 0;
+    font-size: clamp(0.95rem, 1.2vw, 1.0625rem);
+    color: var(--color-text-muted);
+  }
+</style>

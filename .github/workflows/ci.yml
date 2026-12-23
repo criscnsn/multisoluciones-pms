@@ -1,0 +1,42 @@
+name: CI - Quality Gates (MPMS)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Typecheck, Lint, Test & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install root dependencies (scripts)
+        run: npm ci
+
+      - name: Install web dependencies (Astro)
+        run: npm --prefix web ci
+
+      - name: Install studio dependencies (Sanity)
+        run: npm --prefix studio ci
+
+      - name: Run TypeScript checks
+        run: npm run typecheck
+
+      - name: Run ESLint & Prettier checks
+        run: npm run lint
+
+      - name: Run Vitest unit tests
+        run: npm run test
+
+      - name: Build Astro static site
+        run: npm --prefix web run build

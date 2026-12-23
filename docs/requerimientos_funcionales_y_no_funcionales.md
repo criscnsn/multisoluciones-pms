@@ -6,7 +6,7 @@
 - **RF-01 (Navegación adaptativa):** El sistema debe mostrar una barra de navegación horizontal en escritorio y un menú *burger* desplegable en móvil, con acceso a Inicio, Materiales, Obras, Calculadora, Ubicación y Contacto.
 - **RF-02 (Landing Page):** Debe presentar un carrusel de 3 diapositivas con transición *fade* e indicadores de posición, seguido de bloques claros de categorías, cobertura de envíos peninsulares, marcas manejadas y contacto.
 - **RF-03 (Contacto directo):** Todos los botones de cotización deben abrir WhatsApp (`https://wa.me/...`) apuntando al número principal de cotizaciones, con un mensaje prellenado y correctamente codificado según el contexto (consulta general, producto específico o asistente de calculadora).
-- **RF-04 (Ubicación):** Debe mostrar la dirección exacta en Mérida, un mapa embebido de carga diferida y botones externos para abrir la ruta en Google Maps y Waze.
+- **RF-04 (Ubicación):** Debe mostrar la dirección exacta en Mérida, un mapa embebido de carga diferida y botón externo para abrir la ruta en Google Maps.
 - **RF-05 (Página 404):** Cualquier ruta inexistente debe renderizar una página 404 personalizada con navegación de rescate hacia el catálogo y contacto.
 
 ### 1.2. Catálogo de Materiales

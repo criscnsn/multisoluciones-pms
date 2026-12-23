@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Multisoluciones Plafones y Muros del Sur — Sitio público (Astro), Panel (Sanity Studio) y scripts de datos",
+  "description": "Multisoluciones Plafones y Muros del Sur: Sitio público (Astro), Panel (Sanity Studio) y scripts de datos",
   "scripts": {
     "migrate:csv": "tsx scripts/migrate-csv.ts",
     "typecheck:scripts": "tsc -p tsconfig.scripts.json --noEmit",

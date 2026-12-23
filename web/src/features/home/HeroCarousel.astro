@@ -1,0 +1,351 @@
+---
+import { Image } from 'astro:assets';
+// TODO: Reemplazar con fotografías finales de alta resolución
+import fotoEntregas from '../../assets/hero/foto_entregas.png';
+import fotoMaterialTabla from '../../assets/hero/foto_material_tabla.png';
+import fotoTienda from '../../assets/hero/foto_tienda.png';
+import BrandIcons from '../../components/ui/BrandIcons.astro';
+import Button from '../../components/ui/Button.astro';
+import Container from '../../components/ui/Container.astro';
+import { buildShippingQuoteWhatsAppUrl, buildWhatsAppUrl } from '../catalog/utils/whatsapp';
+
+const generalWhatsAppUrl = buildWhatsAppUrl();
+const shippingWhatsAppUrl = buildShippingQuoteWhatsAppUrl();
+const installationWhatsAppUrl = buildWhatsAppUrl(
+  'Hola, me gustaría cotizar materiales e instalación profesional para un proyecto en Mérida.',
+);
+
+const slides = [
+  {
+    id: 'slide-materiales',
+    overline: 'Suministro Industrial · Mérida, Yucatán',
+    title: 'Materiales para construcción ligera en Mérida',
+    description:
+      'Paneles de yeso y cemento, perfiles galvanizados, compuestos, plafones y tornillería listos para obra residencial, comercial e industrial.',
+    image: fotoMaterialTabla,
+    imageAlt:
+      'Paneles de yeso, perfiles galvanizados y materiales de construcción ligera en almacén',
+    isH1: true,
+    primaryCta: {
+      label: 'Explorar Catálogo',
+      href: '/materiales',
+      variant: 'primary' as const,
+      isWhatsApp: false,
+    },
+    secondaryCta: {
+      label: 'Cotizar por WhatsApp',
+      href: generalWhatsAppUrl,
+      variant: 'whatsapp' as const,
+      isWhatsApp: true,
+    },
+  },
+  {
+    id: 'slide-cobertura',
+    overline: 'Logística Regional en el Sureste',
+    title: 'Envíos a toda la Península de Yucatán',
+    description:
+      'Coordinamos entregas de material para proyectos, contratistas y desarrollos en Yucatán, Campeche, Quintana Roo y Tabasco.',
+    image: fotoEntregas,
+    imageAlt:
+      'Carga y envío regional de materiales para construcción ligera en la Península de Yucatán',
+    isH1: false,
+    primaryCta: {
+      label: 'Cotizar Envío por WhatsApp',
+      href: shippingWhatsAppUrl,
+      variant: 'whatsapp' as const,
+      isWhatsApp: true,
+    },
+    secondaryCta: {
+      label: 'Ver Cobertura',
+      href: '#cobertura',
+      variant: 'secondary-inverse' as const,
+      isWhatsApp: false,
+    },
+  },
+  {
+    id: 'slide-instalacion',
+    overline: 'Soluciones y Ejecución en Obra',
+    title: 'Venta de material e instalación profesional en Mérida',
+    description:
+      'Ejecución especializada de plafones, muros divisorios y asesoría técnica directa para calcular y abastecer tu proyecto.',
+    image: fotoTienda,
+    imageAlt: 'Sucursal de Multisoluciones Plafones y Muros del Sur en Mérida, Yucatán',
+    isH1: false,
+    primaryCta: {
+      label: 'Ver Catálogo',
+      href: '/materiales',
+      variant: 'primary' as const,
+      isWhatsApp: false,
+    },
+    secondaryCta: {
+      label: 'Cotizar por WhatsApp',
+      href: installationWhatsAppUrl,
+      variant: 'whatsapp' as const,
+      isWhatsApp: true,
+    },
+  },
+];
+---
+
+<section
+  id="mpms-hero-carousel"
+  aria-roledescription="carousel"
+  aria-label="Presentación principal de Multisoluciones Plafones y Muros del Sur"
+  class="relative w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] bg-[var(--color-surface-dark)] border-b-[3px] border-[var(--color-brand-accent-rule)] overflow-hidden"
+>
+  <div class="relative w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px]">
+    {
+      slides.map((slide, index) => {
+        const isFirst = index === 0;
+        const HeadingTag = slide.isH1 ? 'h1' : 'h2';
+        return (
+          <div
+            data-hero-slide={index}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`Diapositiva ${index + 1} de ${slides.length}: ${slide.title}`}
+            aria-hidden={isFirst ? 'false' : 'true'}
+            inert={!isFirst ? true : undefined}
+            class:list={[
+              'mpms-hero-slide absolute inset-0 w-full h-full flex items-end lg:items-center',
+              isFirst ? 'mpms-hero-slide--active' : '',
+            ]}
+          >
+            <Image
+              src={slide.image}
+              alt={slide.imageAlt}
+              widths={[640, 1024, 1600]}
+              sizes="100vw"
+              loading={isFirst ? 'eager' : 'lazy'}
+              fetchpriority={isFirst ? 'high' : 'auto'}
+              class="absolute inset-0 w-full h-full object-cover object-center"
+            />
+
+            <div class="mpms-hero-veil absolute inset-0" aria-hidden="true" />
+
+            <Container class="relative z-10 pt-10 pb-20 lg:py-16">
+              <div class="max-w-2xl space-y-4">
+                <p class="m-0 pl-3 border-l-[3px] border-[var(--color-brand-accent-rule)] text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--color-text-inverse-muted)]">
+                  {slide.overline}
+                </p>
+
+                <HeadingTag class="m-0 text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-tight text-[var(--color-text-inverse)]">
+                  {slide.title}
+                </HeadingTag>
+
+                <p class="m-0 text-sm sm:text-base lg:text-lg leading-relaxed text-[var(--color-text-inverse-muted)] max-w-xl">
+                  {slide.description}
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <Button variant={slide.primaryCta.variant} size="lg" href={slide.primaryCta.href}>
+                    {slide.primaryCta.isWhatsApp && <BrandIcons brand="whatsapp" size={20} />}
+                    <span>{slide.primaryCta.label}</span>
+                  </Button>
+
+                  <Button
+                    variant={slide.secondaryCta.variant}
+                    size="lg"
+                    href={slide.secondaryCta.href}
+                  >
+                    {slide.secondaryCta.isWhatsApp && <BrandIcons brand="whatsapp" size={20} />}
+                    <span>{slide.secondaryCta.label}</span>
+                  </Button>
+                </div>
+              </div>
+            </Container>
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <!-- Indicadores de puntos clicables (área táctil >= 44x44px, bordes rectos) -->
+  <div class="absolute inset-x-0 bottom-0 z-20 pointer-events-none">
+    <Container class="pb-3 sm:pb-4 flex items-center justify-start">
+      <div
+        role="group"
+        aria-label="Selector de diapositivas"
+        class="inline-flex items-center gap-1 pointer-events-auto"
+      >
+        {
+          slides.map((slide, index) => {
+            const isFirst = index === 0;
+            return (
+              <button
+                type="button"
+                data-hero-dot={index}
+                aria-label={`Mostrar diapositiva ${index + 1}: ${slide.title}`}
+                aria-current={isFirst ? 'true' : 'false'}
+                class="mpms-hero-dot inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-0 bg-transparent border-0 cursor-pointer"
+              >
+                <span class="mpms-hero-dot__bar block" />
+              </button>
+            );
+          })
+        }
+      </div>
+    </Container>
+  </div>
+</section>
+
+<script>
+  function setupHeroCarousel(): void {
+    const root = document.getElementById('mpms-hero-carousel');
+    if (!(root instanceof HTMLElement)) return;
+
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+
+    if (slides.length <= 1 || slides.length !== dots.length) return;
+
+    let activeIndex = 0;
+    let intervalId: number | null = null;
+    let isPaused = false;
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const goToSlide = (nextIndex: number): void => {
+      const safeIndex = ((nextIndex % slides.length) + slides.length) % slides.length;
+      activeIndex = safeIndex;
+
+      slides.forEach((slide, idx) => {
+        const isActive = idx === safeIndex;
+        slide.classList.toggle('mpms-hero-slide--active', isActive);
+        slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        if (isActive) {
+          slide.removeAttribute('inert');
+        } else {
+          slide.setAttribute('inert', '');
+        }
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.setAttribute('aria-current', idx === safeIndex ? 'true' : 'false');
+      });
+    };
+
+    const stopAutoPlay = (): void => {
+      if (intervalId !== null) {
+        window.clearInterval(intervalId);
+        intervalId = null;
+      }
+    };
+
+    const startAutoPlay = (): void => {
+      stopAutoPlay();
+      if (reducedMotionQuery.matches || isPaused) return;
+      intervalId = window.setInterval(() => {
+        goToSlide(activeIndex + 1);
+      }, 6500);
+    };
+
+    dots.forEach((dot, idx) => {
+      dot.onclick = () => {
+        goToSlide(idx);
+        startAutoPlay();
+      };
+    });
+
+    const onPause = (): void => {
+      isPaused = true;
+      stopAutoPlay();
+    };
+
+    const onResume = (): void => {
+      isPaused = false;
+      startAutoPlay();
+    };
+
+    const onMotionPrefChange = (): void => {
+      if (reducedMotionQuery.matches) {
+        stopAutoPlay();
+      } else {
+        startAutoPlay();
+      }
+    };
+
+    root.addEventListener('mouseenter', onPause);
+    root.addEventListener('mouseleave', onResume);
+    root.addEventListener('focusin', onPause);
+    root.addEventListener('focusout', onResume);
+    reducedMotionQuery.addEventListener('change', onMotionPrefChange);
+
+    startAutoPlay();
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        stopAutoPlay();
+        root.removeEventListener('mouseenter', onPause);
+        root.removeEventListener('mouseleave', onResume);
+        root.removeEventListener('focusin', onPause);
+        root.removeEventListener('focusout', onResume);
+        reducedMotionQuery.removeEventListener('change', onMotionPrefChange);
+      },
+      { once: true },
+    );
+  }
+
+  document.addEventListener('astro:page-load', setupHeroCarousel);
+</script>
+
+<style>
+  .mpms-hero-slide {
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 550ms ease-in-out;
+  }
+
+  .mpms-hero-slide--active {
+    opacity: 1;
+    z-index: 10;
+    pointer-events: auto;
+  }
+
+  /* Velo oscuro de abajo hacia arriba en móvil para contraste WCAG AA >= 4.5:1 */
+  .mpms-hero-veil {
+    background: linear-gradient(
+      to top,
+      var(--color-hero-overlay-solid) 0%,
+      var(--color-hero-overlay-solid) 52%,
+      var(--color-hero-overlay-mid) 80%,
+      var(--color-hero-overlay-fade) 100%
+    );
+  }
+
+  /* Velo oscuro de izquierda a derecha en escritorio */
+  @media (min-width: 1024px) {
+    .mpms-hero-veil {
+      background: linear-gradient(
+        to right,
+        var(--color-hero-overlay-solid) 0%,
+        var(--color-hero-overlay-solid) 44%,
+        var(--color-hero-overlay-mid) 70%,
+        var(--color-hero-overlay-fade) 100%
+      );
+    }
+  }
+
+  .mpms-hero-dot__bar {
+    width: 0.75rem;
+    height: 0.5rem;
+    border-radius: var(--radius-none);
+    background-color: transparent;
+    border: 1px solid var(--color-text-inverse);
+    transition:
+      width 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .mpms-hero-dot:hover .mpms-hero-dot__bar {
+    background-color: var(--color-text-inverse-muted);
+  }
+
+  .mpms-hero-dot[aria-current='true'] .mpms-hero-dot__bar {
+    width: 2rem;
+    background-color: var(--color-brand-accent-rule);
+    border-color: var(--color-brand-accent-rule);
+  }
+</style>

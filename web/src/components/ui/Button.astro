@@ -1,0 +1,229 @@
+---
+const _BUTTON_VARIANTS = [
+  'primary',
+  'accent',
+  'secondary',
+  'secondary-inverse',
+  'whatsapp',
+  'facebook',
+  'google-maps',
+] as const;
+
+interface Props {
+  variant?: (typeof _BUTTON_VARIANTS)[number];
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  external?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  fullWidth?: boolean;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  external,
+  type = 'button',
+  fullWidth = false,
+  ariaLabel,
+  class: className = '',
+} = Astro.props;
+
+const isExternalLink = Boolean(href) && (external === true || /^https?:\/\//i.test(href ?? ''));
+
+const classes = [
+  'mpms-btn',
+  `mpms-btn--${variant}`,
+  `mpms-btn--${size}`,
+  fullWidth ? 'mpms-btn--full' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      class={classes}
+      aria-label={ariaLabel}
+      target={isExternalLink ? '_blank' : undefined}
+      rel={isExternalLink ? 'noopener noreferrer' : undefined}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} aria-label={ariaLabel}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .mpms-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--touch-min);
+    min-width: var(--touch-min);
+    border-radius: var(--radius-none);
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+  }
+
+  .mpms-btn--sm {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .mpms-btn--md {
+    padding: 0.625rem 1.125rem;
+    font-size: 0.9375rem;
+  }
+
+  .mpms-btn--lg {
+    padding: 0.8125rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .mpms-btn--full {
+    width: 100%;
+  }
+
+  /* Primario institucional (token brand-primary): 3 estados explícitos */
+  .mpms-btn--primary {
+    background-color: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+    color: var(--color-text-inverse);
+  }
+
+  .mpms-btn--primary:hover {
+    background-color: var(--color-brand-primary-hover);
+    border-color: var(--color-brand-primary-hover);
+  }
+
+  .mpms-btn--primary:active {
+    background-color: var(--color-brand-primary-active);
+    border-color: var(--color-brand-primary-active);
+  }
+
+  /* Acento institucional (token brand-accent AA): 3 estados explícitos */
+  .mpms-btn--accent {
+    background-color: var(--color-brand-accent);
+    border-color: var(--color-brand-accent);
+    color: var(--color-text-inverse);
+  }
+
+  .mpms-btn--accent:hover {
+    background-color: var(--color-brand-accent-hover);
+    border-color: var(--color-brand-accent-hover);
+  }
+
+  .mpms-btn--accent:active {
+    background-color: var(--color-brand-accent-active);
+    border-color: var(--color-brand-accent-active);
+  }
+
+  /* Secundario estructurado sobre fondo claro: 3 estados explícitos */
+  .mpms-btn--secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-brand-primary);
+    color: var(--color-brand-primary);
+  }
+
+  .mpms-btn--secondary:hover {
+    background-color: var(--color-surface-muted);
+    border-color: var(--color-brand-primary-hover);
+    color: var(--color-brand-primary-hover);
+  }
+
+  .mpms-btn--secondary:active {
+    background-color: var(--color-surface-active);
+    border-color: var(--color-brand-primary-active);
+    color: var(--color-brand-primary-active);
+  }
+
+  /* Secundario estructurado sobre fondo oscuro (Hero): 3 estados explícitos */
+  .mpms-btn--secondary-inverse {
+    background-color: var(--color-surface-dark);
+    border-color: var(--color-text-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  .mpms-btn--secondary-inverse:hover {
+    background-color: var(--color-brand-primary);
+    border-color: var(--color-text-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  .mpms-btn--secondary-inverse:active {
+    background-color: var(--color-brand-primary-active);
+    border-color: var(--color-text-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  /* WhatsApp oficial accesible: 3 estados explícitos */
+  .mpms-btn--whatsapp {
+    background-color: var(--color-platform-whatsapp);
+    border-color: var(--color-platform-whatsapp);
+    color: var(--color-platform-whatsapp-text);
+  }
+
+  .mpms-btn--whatsapp:hover {
+    background-color: var(--color-platform-whatsapp-hover);
+    border-color: var(--color-platform-whatsapp-hover);
+  }
+
+  .mpms-btn--whatsapp:active {
+    background-color: var(--color-platform-whatsapp-active);
+    border-color: var(--color-platform-whatsapp-active);
+  }
+
+  /* Facebook oficial accesible: 3 estados explícitos */
+  .mpms-btn--facebook {
+    background-color: var(--color-platform-facebook);
+    border-color: var(--color-platform-facebook);
+    color: var(--color-platform-facebook-text);
+  }
+
+  .mpms-btn--facebook:hover {
+    background-color: var(--color-platform-facebook-hover);
+    border-color: var(--color-platform-facebook-hover);
+  }
+
+  .mpms-btn--facebook:active {
+    background-color: var(--color-platform-facebook-active);
+    border-color: var(--color-platform-facebook-active);
+  }
+
+  /* Google Maps oficial accesible: 3 estados explícitos */
+  .mpms-btn--google-maps {
+    background-color: var(--color-platform-maps);
+    border-color: var(--color-platform-maps-border);
+    color: var(--color-platform-maps-text);
+  }
+
+  .mpms-btn--google-maps:hover {
+    background-color: var(--color-platform-maps-hover);
+    border-color: var(--color-platform-maps-border);
+  }
+
+  .mpms-btn--google-maps:active {
+    background-color: var(--color-platform-maps-active);
+    border-color: var(--color-platform-maps-border);
+  }
+</style>

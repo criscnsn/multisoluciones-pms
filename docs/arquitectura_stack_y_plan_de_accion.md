@@ -113,7 +113,7 @@ Para garantizar que el proyecto nunca se convierta en código espagueti y permit
 ### Fase 1: Design System, Layout Base y Landing Page
 - Definir `tokens.css` (azul/rojo de `logo_mpms.png`, `border-radius: 0`, 3 estados de botón) y componentes base en `components/ui/`.
 - Construir `BaseLayout.astro` con `<ClientRouter />` (respetando `prefers-reduced-motion`), Header adaptativo (barra horizontal PC / burger móvil con soporte `Esc`), Footer, `/aviso-de-privacidad` y página `404`.
-- Implementar la Landing Page: carrusel *fade* de 3 diapositivas, resumen de categorías, bloque de cobertura peninsular, marcas y sección de ubicación con mapa diferido + Google Maps/Waze.
+- Implementar la Landing Page: carrusel *fade* de 3 diapositivas, resumen de categorías, bloque de cobertura peninsular, marcas y sección de ubicación con mapa diferido + Google Maps.
 
 ### Fase 2: Catálogo de Materiales y Búsqueda Inteligente
 - Implementar el Patrón Repositorio (`sanity.adapter.ts`) y `features.ts` (`showPrices: false`).

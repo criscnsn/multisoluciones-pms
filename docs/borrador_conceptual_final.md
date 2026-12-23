@@ -17,7 +17,7 @@ La página web estará enfocada en la **comercialización, difusión técnica y 
 - **Qué SÍ incluye esta versión:**
   - Catálogo digital autoadministrable (~250 productos con variantes de calibre/medida), buscador por nombre técnico y seudónimos coloquiales, y descarga de fichas técnicas de fabricantes.
   - Posicionamiento orgánico local (**SEO**) para búsquedas genéricas (ej. *"materiales de construcción ligera Mérida"*, *"tablaroca Yucatán"*) y optimización para motores de respuesta con IA (**GEO**).
-  - Sección de cobertura de envíos, ubicación con accesos directos a navegación (Google Maps / Waze) y contacto directo a WhatsApp.
+  - Sección de cobertura de envíos, ubicación con acceso directo a navegación en Google Maps y contacto directo a WhatsApp.
   - Catálogo web nativo de obras realizadas (2026 en adelante) + descarga del portafolio en PDF.
   - Calculadora/asistente de materiales (en fase final del proyecto).
   - Panel de administración privado en subdominio propio para que el personal de la empresa gestione el catálogo sin depender de un desarrollador.
@@ -74,6 +74,6 @@ La página web estará enfocada en la **comercialización, difusión técnica y 
 - **Enfoque sugerido:** Iniciar con el asistente guiado hacia WhatsApp y habilitar el cálculo estimativo únicamente cuando la empresa entregue y valide por escrito las tablas de rendimiento por $m^2$.
 
 ### 4.6. Ubicación, Footer, Legal y Página 404
-- **Ubicación:** Mapa ligero con carga diferida (`lazy`) + botones directos a Google Maps y Waze.
+- **Ubicación:** Mapa ligero con carga diferida (`lazy`) + botón directo a Google Maps.
 - **Footer:** Dirección completa, horarios, número principal de WhatsApp/llamadas, correo de facturación, enlaces de navegación y enlace a `/aviso-de-privacidad`.
 - **Página 404:** Diseño coherente con la marca que informe que la ruta no existe y ofrezca accesos rápidos al Inicio, Catálogo de Materiales y WhatsApp.

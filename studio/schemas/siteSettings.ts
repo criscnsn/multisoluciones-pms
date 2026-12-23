@@ -40,9 +40,10 @@ export const siteSettingsType = defineType({
     }),
     defineField({
       name: 'billingEmail',
-      title: 'Correo para recepción de datos de facturación',
+      title: 'Correo para recepción de datos de facturación (opcional)',
+      description: 'Déjalo vacío si no se mostrará correo público en el sitio.',
       type: 'string',
-      validation: (Rule) => Rule.required().email(),
+      validation: (Rule) => Rule.email(),
     }),
     defineField({
       name: 'businessHours',
@@ -77,11 +78,6 @@ export const siteSettingsType = defineType({
     defineField({
       name: 'googleMapsUrl',
       title: 'Enlace directo a Google Maps (opcional)',
-      type: 'url',
-    }),
-    defineField({
-      name: 'wazeUrl',
-      title: 'Enlace directo a Waze (opcional)',
       type: 'url',
     }),
     defineField({

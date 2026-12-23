@@ -1,0 +1,333 @@
+---
+import { Image } from 'astro:assets';
+import logoHeader from '../../assets/logo-mpms-header.png';
+import { companyConfig } from '../../config/company';
+import { buildWhatsAppUrl } from '../../features/catalog/utils/whatsapp';
+import BrandIcons from '../ui/BrandIcons.astro';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+
+const currentPath = Astro.url.pathname;
+const whatsappQuoteUrl = buildWhatsAppUrl();
+
+interface NavItem {
+  label: string;
+  href: string;
+  matchPrefix?: string;
+}
+
+const navItems: NavItem[] = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Materiales', href: '/materiales', matchPrefix: '/materiales' },
+  { label: 'Obras', href: '/obras', matchPrefix: '/obras' },
+  { label: 'Calculadora', href: '/calculadora', matchPrefix: '/calculadora' },
+  { label: 'Ubicación', href: '/#ubicacion' },
+  { label: 'Contacto', href: '/#contacto' },
+];
+
+function isNavActive(item: NavItem): boolean {
+  if (item.href === '/') {
+    return currentPath === '/';
+  }
+  if (item.matchPrefix) {
+    return currentPath === item.matchPrefix || currentPath.startsWith(`${item.matchPrefix}/`);
+  }
+  return false;
+}
+---
+
+<header
+  class="sticky top-0 z-50 w-full bg-[var(--color-surface)] border-b-2 border-[var(--color-brand-primary)]"
+>
+  <!-- Top Bar informativa: visible tanto en PC como en móvil -->
+  <div
+    class="w-full bg-[var(--color-brand-primary)] text-[var(--color-text-inverse)] border-b border-[var(--color-border-on-dark)]"
+  >
+    <Container>
+      <!-- Versión Escritorio (lg+) -->
+      <div class="hidden lg:flex items-center justify-between gap-4 py-2.5 text-xs xl:text-sm">
+        <p class="m-0 flex items-center gap-2">
+          <span>Mérida, Yucatán</span>
+          <span class="text-[var(--color-text-inverse-muted)]" aria-hidden="true">·</span>
+          <span>{companyConfig.businessHours}</span>
+        </p>
+        <p class="m-0 flex items-center gap-3">
+          <span>Envíos: {companyConfig.coverageAreas.join(' · ')}</span>
+          <span class="text-[var(--color-text-inverse-muted)]" aria-hidden="true">|</span>
+          <a
+            href={companyConfig.contact.phoneHref}
+            class="font-bold text-[var(--color-text-inverse)] no-underline hover:underline whitespace-nowrap"
+          >
+            {companyConfig.contact.phoneDisplay}
+          </a>
+        </p>
+      </div>
+
+      <!-- Versión Móvil y Tablet (< lg) -->
+      <div class="flex lg:hidden items-center justify-between gap-2 py-2 text-xs">
+        <p class="m-0 truncate">Mérida, Yuc. · Lun a sáb 8:30 a 17:30</p>
+        <a
+          href={companyConfig.contact.phoneHref}
+          class="shrink-0 font-bold text-[var(--color-text-inverse)] no-underline hover:underline whitespace-nowrap"
+        >
+          {companyConfig.contact.phoneDisplay}
+        </a>
+      </div>
+    </Container>
+  </div>
+
+  <!-- Barra principal de navegación -->
+  <div class="w-full bg-[var(--color-surface)]">
+    <Container>
+      <!--Fila única horizontal en Escritorio (lg+) -->
+      <div class="hidden lg:flex items-center justify-between gap-6 py-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-3 min-h-[var(--touch-min)] shrink-0 no-underline"
+          aria-label={`${companyConfig.name}: Ir al inicio`}
+        >
+          <Image
+            src={logoHeader}
+            alt={`Logotipo de ${companyConfig.name}`}
+            width={220}
+            height={85}
+            loading="eager"
+            class="h-10 xl:h-11 w-auto object-contain shrink-0"
+          />
+          <span
+            class="flex flex-col text-sm xl:text-[0.95rem] font-bold leading-tight text-[var(--color-brand-primary)] whitespace-nowrap"
+          >
+            <span>Multisoluciones</span>
+            <span>Plafones y Muros del Sur</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex items-center">
+          <ul class="m-0 p-0 list-none flex items-center gap-1 xl:gap-1.5 whitespace-nowrap">
+            {
+              navItems.map((item) => {
+                const active = isNavActive(item);
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      class:list={[
+                        'inline-flex items-center min-h-[var(--touch-min)] px-2.5 xl:px-3.5 text-sm xl:text-[0.9375rem] font-semibold whitespace-nowrap no-underline border-b-[3px] transition-colors duration-100',
+                        active
+                          ? 'text-[var(--color-brand-primary)] border-[var(--color-brand-accent-rule)]'
+                          : 'text-[var(--color-text)] border-transparent hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-brand-primary)] active:bg-[var(--color-surface-active)]',
+                      ]}
+                      aria-current={active ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+
+        <div class="shrink-0">
+          <Button variant="whatsapp" size="md" href={whatsappQuoteUrl}>
+            <BrandIcons brand="whatsapp" size={18} />
+            <span>Cotizar por WhatsApp</span>
+          </Button>
+        </div>
+      </div>
+
+      <!-- Fila única horizontal en Móvil y Tablet (< lg) -->
+      <div class="flex lg:hidden items-center justify-between gap-2 py-2.5">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2.5 min-h-[var(--touch-min)] min-w-0 no-underline"
+          aria-label={`${companyConfig.name}: Ir al inicio`}
+        >
+          <Image
+            src={logoHeader}
+            alt={`Logotipo de ${companyConfig.name}`}
+            width={180}
+            height={70}
+            loading="eager"
+            class="h-9 w-auto object-contain shrink-0"
+          />
+          <span
+            class="hidden sm:inline text-sm font-bold leading-tight text-[var(--color-brand-primary)] truncate"
+          >
+            {companyConfig.name}
+          </span>
+        </a>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <Button
+            variant="whatsapp"
+            size="sm"
+            href={whatsappQuoteUrl}
+            ariaLabel="Cotizar directamente por WhatsApp"
+          >
+            <BrandIcons brand="whatsapp" size={17} />
+            <span>Cotizar</span>
+          </Button>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mpms-burger inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 border-0 bg-transparent text-[var(--color-brand-primary)] hover:bg-[var(--color-surface-muted)] active:bg-[var(--color-surface-active)] cursor-pointer transition-colors duration-100"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+            aria-label="Abrir menú de navegación"
+          >
+            <svg
+              class="mpms-burger__open"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="square"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg
+              class="mpms-burger__close"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="square"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </Container>
+  </div>
+
+  <!-- Panel desplegable móvil -->
+  <nav
+    id="mobile-nav-panel"
+    aria-label="Menú móvil"
+    class="lg:hidden bg-[var(--color-surface)] border-t border-[var(--color-border)] border-b-[3px] border-b-[var(--color-brand-primary)]"
+    hidden
+  >
+    <Container>
+      <ul class="m-0 p-0 list-none">
+        {
+          navItems.map((item) => {
+            const active = isNavActive(item);
+            return (
+              <li class="border-b border-[var(--color-border)]">
+                <a
+                  href={item.href}
+                  class:list={[
+                    'flex items-center justify-between min-h-12 text-base font-semibold no-underline transition-colors duration-100',
+                    active
+                      ? 'text-[var(--color-brand-primary)] border-l-[3px] border-l-[var(--color-brand-accent-rule)] pl-3 pr-1'
+                      : 'text-[var(--color-text)] px-1 hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-brand-primary)] active:bg-[var(--color-surface-active)]',
+                  ]}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  <span>{item.label}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <div class="py-3.5 text-xs text-[var(--color-text-muted)] space-y-1">
+        <p class="m-0">{companyConfig.businessHours}</p>
+        <p class="m-0">Envíos a {companyConfig.coverageAreas.join(', ')}</p>
+      </div>
+    </Container>
+  </nav>
+</header>
+
+<script>
+  function setupMobileMenu(): void {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const panel = document.getElementById('mobile-nav-panel');
+
+    if (!(toggle instanceof HTMLButtonElement) || !(panel instanceof HTMLElement)) {
+      return;
+    }
+
+    const setMenuState = (open: boolean, returnFocus = false): void => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute(
+        'aria-label',
+        open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación',
+      );
+      panel.hidden = !open;
+
+      if (!open && returnFocus) {
+        toggle.focus();
+      }
+    };
+
+    toggle.onclick = () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setMenuState(!isOpen);
+    };
+
+    panel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        setMenuState(false);
+      });
+    });
+
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault();
+        setMenuState(false, true);
+      }
+    };
+
+    const onResize = (): void => {
+      if (window.innerWidth >= 1024 && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenuState(false);
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        document.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('resize', onResize);
+      },
+      { once: true },
+    );
+  }
+
+  document.addEventListener('astro:page-load', setupMobileMenu);
+</script>
+
+<style>
+  .mpms-burger {
+    border-radius: var(--radius-none);
+  }
+
+  .mpms-burger__close {
+    display: none;
+  }
+
+  .mpms-burger[aria-expanded='true'] .mpms-burger__open {
+    display: none;
+  }
+
+  .mpms-burger[aria-expanded='true'] .mpms-burger__close {
+    display: block;
+  }
+</style>
