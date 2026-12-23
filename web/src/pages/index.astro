@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import { companyConfig } from '../config/company';
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{companyConfig.name} | Materiales de Construcción Ligera en Mérida</title>
+    <meta
+      name="description"
+      content="Venta de tablaroca, perfiles galvanizados, compuestos y soluciones de construcción ligera en Mérida con envíos a toda la Península de Yucatán."
+    />
+  </head>
+  <body>
+    <main
+      style="max-width: var(--container-max-width); margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem);"
+    >
+      <header style="border-bottom: 1px solid var(--color-border); padding-bottom: 1.5rem;">
+        <h1
+          style="margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); color: var(--color-brand-primary);"
+        >
+          {companyConfig.name}
+        </h1>
+        <p style="margin: 0.5rem 0 0; color: var(--color-text-muted);">
+          {companyConfig.address.full}
+        </p>
+      </header>
+      <section style="padding-top: 1.5rem;">
+        <p style="margin: 0;">
+          Base técnica inicializada (Fase 0). Cobertura en {companyConfig.coverageAreas.join(', ')}.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

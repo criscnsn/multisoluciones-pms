@@ -1,0 +1,45 @@
+# ============================================================================
+# PRIORIDAD #1: DATOS SENSIBLES, CATÁLOGO REAL Y SECRETOS (NUNCA RASTREAR)
+# ============================================================================
+idea/
+Productos_MPYMDS.*
+*.csv
+!scripts/fixtures/productos_mock.csv
+*.xlsx
+*.xls
+*.ndjson
+
+# Variables de entorno y credenciales
+.env
+.env.*
+*.local
+!.env.example
+!**/.env.example
+
+# Dependencias
+node_modules/
+
+# Compilación y cachés (Astro, Sanity, Vite, Vitest, TypeScript)
+dist/
+.astro/
+.sanity/
+studio/dist/
+web/dist/
+web/.astro/
+coverage/
+*.tsbuildinfo
+
+# Logs y sistema operativo
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# Editores (manteniendo .agents/ versionado)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/

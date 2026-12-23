@@ -1,0 +1,22 @@
+:root {
+  /* Paleta semántica base (se refinará en Fase 1 extrayendo valores exactos de logo_mpms.png) */
+  --color-brand-primary: #0f3a6d;
+  --color-brand-primary-hover: #0a294e;
+  --color-brand-primary-active: #071d38;
+
+  --color-brand-accent: #c81e1e;
+  --color-brand-accent-hover: #a51717;
+  --color-brand-accent-active: #821111;
+
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f5f7;
+  --color-border: #d8dce2;
+
+  --color-text: #14181f;
+  --color-text-muted: #4b5563;
+
+  /* Geometría estricta industrial */
+  --radius-none: 0px;
+  --radius-input: 2px;
+  --container-max-width: 80rem;
+}

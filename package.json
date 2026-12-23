@@ -1,0 +1,31 @@
+{
+  "name": "mpms-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Multisoluciones Plafones y Muros del Sur — Sitio público (Astro), Panel (Sanity Studio) y scripts de datos",
+  "scripts": {
+    "migrate:csv": "tsx scripts/migrate-csv.ts",
+    "typecheck:scripts": "tsc -p tsconfig.scripts.json --noEmit",
+    "typecheck": "npm run typecheck:scripts && npm --prefix web run typecheck && npm --prefix studio run typecheck",
+    "lint:scripts": "eslint \"scripts/**/*.ts\" && prettier --check \"scripts/**/*.ts\"",
+    "lint": "npm run lint:scripts && npm --prefix web run lint && npm --prefix studio run lint",
+    "format": "prettier --write \"scripts/**/*.ts\" && npm --prefix web run format && npm --prefix studio run format",
+    "test:scripts": "vitest run",
+    "test": "npm run test:scripts && npm --prefix web run test",
+    "build": "npm --prefix web run build && npm --prefix studio run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@types/node": "^22.13.10",
+    "csv-parse": "^5.6.0",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "prettier": "^3.5.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
+    "vitest": "^3.0.8",
+    "zod": "^3.24.2"
+  }
+}
