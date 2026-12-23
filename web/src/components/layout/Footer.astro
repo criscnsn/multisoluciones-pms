@@ -13,7 +13,7 @@ const currentYear = new Date().getFullYear();
 
 <footer
   id="contacto"
-  class="mt-auto w-full bg-[var(--color-surface-dark)] text-[var(--color-text-inverse)] border-t-[3px] border-[var(--color-brand-accent-rule)]"
+  class="mt-auto w-full scroll-mt-24 bg-[var(--color-surface-dark)] text-[var(--color-text-inverse)] border-t-[3px] border-[var(--color-brand-accent-rule)]"
 >
   <Container class="py-10 lg:py-12">
     <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -80,6 +80,14 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a
+              href="/sobre-nosotros"
+              class="inline-flex items-center min-h-9 text-sm text-[var(--color-text-inverse-muted)] no-underline hover:text-[var(--color-text-inverse)] hover:underline"
+            >
+              Sobre Nosotros
+            </a>
+          </li>
+          <li>
+            <a
               href="/#ubicacion"
               class="inline-flex items-center min-h-9 text-sm text-[var(--color-text-inverse-muted)] no-underline hover:text-[var(--color-text-inverse)] hover:underline"
             >
@@ -110,9 +118,17 @@ const currentYear = new Date().getFullYear();
         </p>
         <p class="m-0">
           <strong class="text-[var(--color-text-inverse)]">Horario de atención:</strong><br />
-          {companyConfig.businessHours}
+          {
+            companyConfig.businessHoursLines.map((line, index) => (
+              <>
+                {line}
+                {index < companyConfig.businessHoursLines.length - 1 && <br />}
+              </>
+            ))
+          }
         </p>
-        <p class="m-0">
+        <!-- TODO(Bloque 1C): Mover id="ubicacion" a LocationSection.astro al construir la sección de mapa -->
+        <p id="ubicacion" class="m-0 scroll-mt-28">
           <strong class="text-[var(--color-text-inverse)]">Sucursal Mérida:</strong><br />
           {companyConfig.address.full}
         </p>

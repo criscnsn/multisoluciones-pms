@@ -6,13 +6,18 @@ Todos los cambios relevantes de arquitectura, diseño, datos y seguridad de **Mu
 
 ## [Fase 1 - Bloque 1B] - 2026-12-23
 ### Agregado
+- **Página `404.astro` base (`web/src/pages/404.astro`):** Vista personalizada (`noindex`) con botones directos para volver al Inicio o cotizar por WhatsApp.
 - **Hero Carousel *fade* (`web/src/features/home/HeroCarousel.astro`):** Carrusel edge-to-edge de 3 diapositivas con transición *fade* en Astro nativo (`0 KB` de React), fotografías temporales optimizadas en `web/src/assets/hero/` (`fetchpriority="high"` en la primera imagen), velo oscuro direccional para contraste WCAG AA, un único `<h1>` en la diapositiva 1 (`<h2>` de igual escala en 2 y 3), indicadores rectangulares clicables (`>= 44x44px`), pausa en *hover/focus* y desactivación automática de rotación con `prefers-reduced-motion`.
 - **Resumen de Categorías Principales (`web/src/features/home/CategorySummarySection.astro`):** Retícula plana de `1px` (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`, sin tarjetas anidadas) conectada a las rutas reales `/materiales/paneles`, `/materiales/postes`, `/materiales/plafones`, `/materiales/compuestos`, `/materiales/tornilleria` y `/materiales/herramientas`.
 - **Cobertura Peninsular (`web/src/features/home/CoverageSection.astro`):** Banda `#cobertura` sobre `--color-surface-muted` con 4 columnas rectas (`grid-cols-2 lg:grid-cols-4`) para Yucatán, Campeche, Quintana Roo y Tabasco + CTA directo a WhatsApp para cotizar envío.
-- **Marcas Comercializadas (`web/src/features/home/BrandsSection.astro`):** Destacado visual de `logo-panel-rey.png` optimizado con `<Image />` acompañado de grilla tipográfica recta de marcas reales del inventario (`USG Tablaroca / Durock`, `Armstrong`, `Owens Corning`, `Capsa`, `Pinturas Doal`, `DeWalt`, `Truper`).
+- **Marcas Comercializadas (`web/src/features/home/BrandsSection.astro`):** Bloque destacado de Panel Rey con tokens propios (`--color-brand-panelrey*` con contraste WCAG AA/AAA verificado) y logotipo `logo-panelrey.png` en blanco + grilla tipográfica recta de marcas reales del inventario (`USG Tablaroca / Durock`, `Armstrong`, `Owens Corning`, `Capsa`, `Pinturas Doal`, `DeWalt`, `Truper`).
 
 ### Modificado
-- **Ajustes de cierre al Bloque 1A:**
+- **Navegación, espaciados y ajustes visuales:**
+  - Agregado enlace `Sobre Nosotros` (`/sobre-nosotros`) en `Header.astro` (PC y móvil) y `Footer.astro`.
+  - Eliminada la línea divisora horizontal y el espacio muerto inferior de `SectionHeader.astro`, compactando el margen superior de las grillas (`mt-5`).
+  - Ancla temporal `id="ubicacion"` con `scroll-mt-28` en la dirección de sucursal Mérida del Footer hasta construir la sección de mapa en el Bloque 1C.
+  - Horario actualizado en `company.ts`, Header y Footer (`Lunes a viernes 8:30 a.m. a 5:30 p.m. · Sábados 8:30 a.m. a 1:30 p.m.`).
   - `Container.astro` ampliado a `w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10` para mejor aprovechamiento horizontal en escritorio.
   - `Header.astro` ajustado en PC para renderizar la razón social en dos líneas balanceadas (`Multisoluciones` / `Plafones y Muros del Sur`) sin palabras huérfanas.
   - `BrandIcons.astro` conectado directamente a los activos SVG oficiales `logo-whatsapp-white.svg` y `logo-google-maps.svg` en `web/src/assets/`.
@@ -36,7 +41,7 @@ Todos los cambios relevantes de arquitectura, diseño, datos y seguridad de **Mu
 
 ### Modificado
 - **Skill de diseño (`.agents/skills/mpms-design-system/SKILL.md`):** Registrada la prohibición global de la raya larga (`U+2014`) y la convención obligatoria de botones e íconos oficiales para plataformas externas.
-- **Datos de empresa (`web/src/config/company.ts`, `siteSettings`):** Actualizado número único `+52 999 570 6673`, horario `Lunes a sábado de 8:30 a.m. a 5:30 p.m.`, enlaces reales de Google Maps y Facebook, y `billingEmail` configurado como opcional.
+- **Datos de empresa (`web/src/config/company.ts`, `siteSettings`):** Actualizado número único `+52 999 570 6673`, horario `Lunes a viernes 8:30 a.m. a 5:30 p.m. · Sábados 8:30 a.m. a 1:30 p.m.`, enlaces reales de Google Maps y Facebook, y `billingEmail` configurado como opcional.
 
 ---
 

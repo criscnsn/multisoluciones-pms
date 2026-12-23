@@ -41,7 +41,7 @@ const shippingWhatsAppUrl = buildShippingQuoteWhatsAppUrl();
 <section
   id="cobertura"
   aria-labelledby="heading-cobertura"
-  class="w-full bg-[var(--color-surface-muted)] py-[var(--section-padding-y)] border-b border-[var(--color-border)]"
+  class="w-full scroll-mt-24 bg-[var(--color-surface-muted)] py-[var(--section-padding-y)] border-b border-[var(--color-border)]"
 >
   <Container>
     <div id="heading-cobertura">
@@ -53,7 +53,7 @@ const shippingWhatsAppUrl = buildShippingQuoteWhatsAppUrl();
     </div>
 
     <div
-      class="mt-8 grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--color-border)] bg-[var(--color-surface)]"
+      class="mt-5 grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--color-border)] bg-[var(--color-surface)]"
     >
       {
         zones.map((zone) => (
@@ -74,9 +74,7 @@ const shippingWhatsAppUrl = buildShippingQuoteWhatsAppUrl();
       }
     </div>
 
-    <div
-      class="mt-6 pt-6 border-t border-[var(--color-border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
-    >
+    <div class="mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <p class="m-0 text-sm text-[var(--color-text-muted)] max-w-2xl">
         ¿Requieres envío de paneles, perfiles o compuestos fuera de Mérida? Indica tu municipio y
         volumen requerido para cotizar flete y tiempos de entrega.

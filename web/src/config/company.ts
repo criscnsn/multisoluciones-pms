@@ -11,7 +11,12 @@ export const companyConfig = {
     country: 'MX',
     full: 'C. 86 entre Calle 171-B, Emiliano Zapata Sur III, 97297 Mérida, Yucatán, México',
   },
-  businessHours: 'Lunes a sábado de 8:30 a.m. a 5:30 p.m.',
+  businessHours: 'Lunes a viernes 8:30 a.m. a 5:30 p.m. · Sábados 8:30 a.m. a 1:30 p.m.',
+  businessHoursCompact: 'Lun-Vie 8:30-5:30 · Sáb 8:30-1:30',
+  businessHoursLines: [
+    'Lunes a viernes: 8:30 a.m. a 5:30 p.m.',
+    'Sábados: 8:30 a.m. a 1:30 p.m.',
+  ] as const,
   coverageAreas: ['Yucatán', 'Campeche', 'Quintana Roo', 'Tabasco'] as const,
   brands: ['Panel Rey'] as const,
   contact: {

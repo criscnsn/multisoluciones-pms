@@ -68,4 +68,15 @@
   /* Ergonomía táctil y espaciados verticales de sección */
   --touch-min: 2.75rem; /* 44px mínimo obligatorio */
   --section-padding-y: clamp(2.75rem, 5vw, 4.75rem);
+
+  /* ==========================================================================
+   * COLORES DEDICADOS A MARCAS (para destacar marcas principales)
+   * ========================================================================== */
+
+  /* Panel Rey (contraste texto blanco 7.56:1 AAA, hover 11.14:1, muted #e2e8f0 6.08:1 AA) */
+  --color-brand-panelrey: #2923ff;
+  --color-brand-panelrey-hover: #1f1db3;
+  --color-brand-panelrey-active: #161487;
+  --color-brand-panelrey-text: #ffffff;
+  --color-brand-panelrey-text-muted: #e2e8f0;
 }

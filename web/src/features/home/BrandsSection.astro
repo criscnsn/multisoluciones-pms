@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logoPanelRey from '../../assets/logo-panel-rey.png';
+import logoPanelRey from '../../assets/logo-panelrey.png';
 import Container from '../../components/ui/Container.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
 
@@ -34,29 +34,31 @@ const catalogBrands: BrandItem[] = [
     </div>
 
     <div
-      class="mt-8 grid grid-cols-1 lg:grid-cols-12 border-t border-l border-[var(--color-border)]"
+      class="mt-5 grid grid-cols-1 lg:grid-cols-12 border-t border-l border-[var(--color-border)]"
     >
-      <!-- Marca principal destacada con logotipo oficial -->
+      <!-- Marca principal destacada con colores de marca y contraste WCAG AA/AAA verificado -->
       <div
-        class="lg:col-span-5 p-6 sm:p-8 border-r border-b border-[var(--color-border)] bg-[var(--color-surface-muted)] flex flex-col justify-between gap-6"
+        class="lg:col-span-5 p-6 sm:p-8 border-r border-b border-[var(--color-border)] bg-[var(--color-brand-panelrey)] text-[var(--color-brand-panelrey-text)] flex flex-col justify-between gap-6"
       >
         <div class="space-y-4">
-          <p class="m-0 text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+          <p
+            class="m-0 pl-3 border-l-[3px] border-[var(--color-brand-panelrey-text)] text-xs font-bold uppercase tracking-wider text-[var(--color-brand-panelrey-text-muted)]"
+          >
             Línea Principal en Sistemas Ligeros
           </p>
-          <div
-            class="inline-block bg-[var(--color-surface)] border border-[var(--color-border)] px-5 py-3.5"
-          >
+          <!-- Logotipo de Panel Rey con tamaño responsivo y optimización de carga -->
+          <div class="pt-2.5">
             <Image
               src={logoPanelRey}
-              alt="Logotipo oficial de Panel Rey"
-              width={260}
-              height={75}
+              alt="Logotipo oficial de Panel Rey: Paneles de Yeso"
+              widths={[320, 520, 720]}
+              sizes="(min-width: 1024px) 280px, 240px"
               loading="lazy"
-              class="h-12 sm:h-14 w-auto object-contain"
+              class="h-12 sm:h-14 w-auto object-contain brightness-0 invert"
             />
           </div>
-          <p class="m-0 text-sm leading-relaxed text-[var(--color-text)]">
+
+          <p class="m-0 text-sm leading-relaxed text-[var(--color-brand-panelrey-text)]">
             Comercializamos la línea completa de paneles de yeso Light-Rey, RH, RF, Glass Rey,
             compuestos Ready-Mix, Base-Coat, Perfacinta y perfiles galvanizados para muro y plafón.
           </p>
@@ -64,7 +66,7 @@ const catalogBrands: BrandItem[] = [
 
         <a
           href="/materiales"
-          class="inline-flex items-center gap-1.5 min-h-[var(--touch-min)] text-sm font-bold text-[var(--color-brand-primary)] no-underline hover:underline"
+          class="inline-flex items-center justify-between gap-2 min-h-[var(--touch-min)] px-4 py-2.5 border border-[var(--color-brand-panelrey-text)] bg-[var(--color-brand-panelrey)] hover:bg-[var(--color-brand-panelrey-hover)] active:bg-[var(--color-brand-panelrey-active)] text-sm font-bold text-[var(--color-brand-panelrey-text)] no-underline transition-colors duration-100"
         >
           <span>Consultar productos Panel Rey en catálogo</span>
           <span aria-hidden="true">&rarr;</span>

@@ -1,0 +1,44 @@
+---
+import BrandIcons from '../components/ui/BrandIcons.astro';
+import Button from '../components/ui/Button.astro';
+import Container from '../components/ui/Container.astro';
+import { companyConfig } from '../config/company';
+import { buildWhatsAppUrl } from '../features/catalog/utils/whatsapp';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const whatsappQuoteUrl = buildWhatsAppUrl();
+---
+
+<BaseLayout
+  title={`Página no encontrada | ${companyConfig.name}`}
+  description="La ruta solicitada no existe o esta sección aún está en construcción. Vuelve al inicio o cotiza directamente por WhatsApp."
+  noindex={true}
+>
+  <section class="w-full py-[var(--section-padding-y)] bg-[var(--color-surface)]">
+    <Container>
+      <div class="max-w-xl border-l-[3px] border-[var(--color-brand-accent-rule)] pl-5 space-y-4">
+        <p class="m-0 text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">
+          Error 404
+        </p>
+        <h1
+          class="m-0 text-2xl sm:text-4xl font-bold leading-tight text-[var(--color-brand-primary)]"
+        >
+          Página no encontrada
+        </h1>
+        <p class="m-0 text-sm sm:text-base leading-relaxed text-[var(--color-text-muted)]">
+          La dirección que intentaste abrir no existe o corresponde a una sección que aún estamos
+          preparando. Puedes volver a la página de inicio o escribirnos por WhatsApp.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <Button variant="primary" size="lg" href="/">
+            <span>Volver al Inicio</span>
+          </Button>
+          <Button variant="whatsapp" size="lg" href={whatsappQuoteUrl}>
+            <BrandIcons brand="whatsapp" size={20} />
+            <span>Cotizar por WhatsApp</span>
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

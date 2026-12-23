@@ -21,6 +21,7 @@ const navItems: NavItem[] = [
   { label: 'Materiales', href: '/materiales', matchPrefix: '/materiales' },
   { label: 'Obras', href: '/obras', matchPrefix: '/obras' },
   { label: 'Calculadora', href: '/calculadora', matchPrefix: '/calculadora' },
+  { label: 'Sobre Nosotros', href: '/sobre-nosotros', matchPrefix: '/sobre-nosotros' },
   { label: 'Ubicación', href: '/#ubicacion' },
   { label: 'Contacto', href: '/#contacto' },
 ];
@@ -65,7 +66,7 @@ function isNavActive(item: NavItem): boolean {
 
       <!-- Versión Móvil y Tablet (< lg) -->
       <div class="flex lg:hidden items-center justify-between gap-2 py-2 text-xs">
-        <p class="m-0 truncate">Mérida, Yuc. · Lun a sáb 8:30 a 17:30</p>
+        <p class="m-0 truncate">{companyConfig.businessHoursCompact}</p>
         <a
           href={companyConfig.contact.phoneHref}
           class="shrink-0 font-bold text-[var(--color-text-inverse)] no-underline hover:underline whitespace-nowrap"
@@ -80,7 +81,7 @@ function isNavActive(item: NavItem): boolean {
   <div class="w-full bg-[var(--color-surface)]">
     <Container>
       <!--Fila única horizontal en Escritorio (lg+) -->
-      <div class="hidden lg:flex items-center justify-between gap-6 py-3">
+      <div class="hidden lg:flex items-center justify-between gap-4 xl:gap-6 py-3">
         <a
           href="/"
           class="inline-flex items-center gap-3 min-h-[var(--touch-min)] shrink-0 no-underline"
@@ -92,10 +93,10 @@ function isNavActive(item: NavItem): boolean {
             width={220}
             height={85}
             loading="eager"
-            class="h-10 xl:h-11 w-auto object-contain shrink-0"
+            class="h-9 xl:h-11 w-auto object-contain shrink-0"
           />
           <span
-            class="flex flex-col text-sm xl:text-[0.95rem] font-bold leading-tight text-[var(--color-brand-primary)] whitespace-nowrap"
+            class="flex flex-col text-xs xl:text-[0.95rem] font-bold leading-tight text-[var(--color-brand-primary)] whitespace-nowrap"
           >
             <span>Multisoluciones</span>
             <span>Plafones y Muros del Sur</span>
@@ -103,7 +104,7 @@ function isNavActive(item: NavItem): boolean {
         </a>
 
         <nav aria-label="Navegación principal" class="flex items-center">
-          <ul class="m-0 p-0 list-none flex items-center gap-1 xl:gap-1.5 whitespace-nowrap">
+          <ul class="m-0 p-0 list-none flex items-center gap-0.5 xl:gap-1 whitespace-nowrap">
             {
               navItems.map((item) => {
                 const active = isNavActive(item);
@@ -112,7 +113,7 @@ function isNavActive(item: NavItem): boolean {
                     <a
                       href={item.href}
                       class:list={[
-                        'inline-flex items-center min-h-[var(--touch-min)] px-2.5 xl:px-3.5 text-sm xl:text-[0.9375rem] font-semibold whitespace-nowrap no-underline border-b-[3px] transition-colors duration-100',
+                        'inline-flex items-center min-h-[var(--touch-min)] px-2 xl:px-3 text-[0.8125rem] xl:text-sm font-semibold whitespace-nowrap no-underline border-b-[3px] transition-colors duration-100',
                         active
                           ? 'text-[var(--color-brand-primary)] border-[var(--color-brand-accent-rule)]'
                           : 'text-[var(--color-text)] border-transparent hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-brand-primary)] active:bg-[var(--color-surface-active)]',

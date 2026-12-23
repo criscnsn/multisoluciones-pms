@@ -31,10 +31,10 @@ Extraídos directamente de `web/public/logo_mpms.png` y de las plataformas exter
 
 ### 2.3. Datos Reales de Contacto (`web/src/config/company.ts`)
 - **WhatsApp y teléfono único de cotizaciones:** `+52 999 570 6673` (`529995706673`).
-- **Horario:** `Lunes a sábado de 8:30 a.m. a 5:30 p.m.`
+- **Horario:** `Lunes a viernes 8:30 a.m. a 5:30 p.m. · Sábados 8:30 a.m. a 1:30 p.m.`
 - **Correo electrónico:** Omitido de la web pública por decisión de negocio (`billingEmail` opcional en dominio y Sanity).
 - **Enlaces externos verificados:** Google Maps y Facebook oficial con `target="_blank" rel="noopener noreferrer"`.
-- **Marcas comercializadas:** `Panel Rey` destacada con logotipo oficial (`web/src/assets/logo-panel-rey.png`) + grilla tipográfica ordenada de marcas presentes en el catálogo (`USG Tablaroca / Durock`, `Armstrong`, `Owens Corning`, `Capsa`, `Pinturas Doal`, `DeWalt`, `Truper`).
+- **Marcas comercializadas:** `Panel Rey` destacada con logotipo oficial (`web/src/assets/logo-panelrey.png`) y tokens dedicados (`--color-brand-panelrey*` con contraste WCAG AAA) + grilla tipográfica ordenada de marcas presentes en el catálogo (`USG Tablaroca / Durock`, `Armstrong`, `Owens Corning`, `Capsa`, `Pinturas Doal`, `DeWalt`, `Truper`).
 
 ---
 
