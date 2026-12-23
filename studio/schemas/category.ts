@@ -68,4 +68,19 @@ export const categoryType = defineType({
       };
     },
   },
+  orderings: [
+    {
+      title: 'Orden en catálogo',
+      name: 'orderAsc',
+      by: [
+        { field: 'order', direction: 'asc' },
+        { field: 'name', direction: 'asc' },
+      ],
+    },
+    {
+      title: 'Nombre (A-Z)',
+      name: 'nameAsc',
+      by: [{ field: 'name', direction: 'asc' }],
+    },
+  ],
 });

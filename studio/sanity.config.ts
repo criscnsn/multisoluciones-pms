@@ -29,7 +29,22 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
-    templates: (templates) => templates.filter(({ schemaType }) => !singletonTypes.has(schemaType)),
+    templates: (templates) => [
+      ...templates.filter(({ schemaType }) => !singletonTypes.has(schemaType)),
+      {
+        id: 'product-by-category',
+        title: 'Producto en esta categoría',
+        schemaType: 'product',
+        parameters: [{ name: 'categoryId', type: 'string' }],
+        value: ({ categoryId }: { categoryId: string }) => ({
+          isActive: true,
+          category: {
+            _type: 'reference',
+            _ref: categoryId,
+          },
+        }),
+      },
+    ],
   },
   document: {
     actions: (input, context) =>

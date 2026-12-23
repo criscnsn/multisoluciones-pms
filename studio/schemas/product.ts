@@ -267,4 +267,26 @@ export const productType = defineType({
       };
     },
   },
+  orderings: [
+    {
+      title: 'Código interno (A-Z)',
+      name: 'codeAsc',
+      by: [{ field: 'code', direction: 'asc' }],
+    },
+    {
+      title: 'Código interno (Z-A)',
+      name: 'codeDesc',
+      by: [{ field: 'code', direction: 'desc' }],
+    },
+    {
+      title: 'Nombre (A-Z)',
+      name: 'nameAsc',
+      by: [{ field: 'name', direction: 'asc' }],
+    },
+    {
+      title: 'Nombre (Z-A)',
+      name: 'nameDesc',
+      by: [{ field: 'name', direction: 'desc' }],
+    },
+  ],
 });
