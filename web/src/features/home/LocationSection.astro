@@ -23,11 +23,11 @@ const locationWhatsAppUrl = buildBranchPickupWhatsAppUrl();
     </div>
 
     <div
-      class="mt-5 grid grid-cols-1 lg:grid-cols-12 border-t border-l border-[var(--color-border)]"
+      class="mt-5 grid grid-cols-1 lg:grid-cols-12 border border-[var(--color-border-strong)] border-t-2 border-t-[var(--color-brand-primary)] bg-[var(--color-surface)]"
     >
       <!-- Columna izquierda: Dirección, horarios y botones directos -->
       <div
-        class="lg:col-span-5 p-6 sm:p-8 border-r border-b border-[var(--color-border)] bg-[var(--color-surface-muted)] flex flex-col justify-between gap-6"
+        class="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] flex flex-col justify-between gap-6"
       >
         <div class="space-y-5 text-sm">
           <div>
@@ -38,6 +38,11 @@ const locationWhatsAppUrl = buildBranchPickupWhatsAppUrl();
             </p>
             <p class="m-0 text-base font-semibold leading-snug text-[var(--color-text)]">
               {companyConfig.address.full}
+            </p>
+            <p
+              class="m-0 mt-1.5 font-mono text-xs uppercase tracking-wider tabular-nums text-[var(--color-text-muted)]"
+            >
+              MÉRIDA, YUCATÁN · C.P. {companyConfig.address.postalCode}
             </p>
           </div>
 
@@ -67,7 +72,7 @@ const locationWhatsAppUrl = buildBranchPickupWhatsAppUrl();
             </p>
             <a
               href={companyConfig.contact.phoneHref}
-              class="inline-flex items-center min-h-[var(--touch-min)] text-base font-bold text-[var(--color-brand-primary)] no-underline hover:underline"
+              class="inline-flex items-center min-h-[var(--touch-min)] font-mono tabular-nums text-base font-bold text-[var(--color-brand-primary)] no-underline hover:underline"
             >
               {companyConfig.contact.phoneDisplay}
             </a>
@@ -86,10 +91,8 @@ const locationWhatsAppUrl = buildBranchPickupWhatsAppUrl();
         </div>
       </div>
 
-      <!-- Columna derecha: Mapa oficial del negocio con pin resaltado y carga diferida -->
-      <div
-        class="lg:col-span-7 border-r border-b border-[var(--color-border)] bg-[var(--color-surface)] flex flex-col"
-      >
+      <!-- Columna derecha: Mapa oficial del negocio con marco estructural firme y carga diferida -->
+      <div class="lg:col-span-7 bg-[var(--color-surface)] flex flex-col">
         <iframe
           src={companyConfig.links.googleMapsEmbed}
           title={`Ubicación exacta de ${companyConfig.name} en Mérida, Yucatán`}
@@ -98,7 +101,7 @@ const locationWhatsAppUrl = buildBranchPickupWhatsAppUrl();
           class="w-full min-h-[320px] sm:min-h-[380px] lg:min-h-[420px] flex-1 border-0 block"
         ></iframe>
         <div
-          class="px-4 py-3 border-t border-[var(--color-border)] bg-[var(--color-surface-muted)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-text-muted)]"
+          class="px-4 py-3 border-t border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-text-muted)]"
         >
           <span>¿El mapa tarda en cargar en red móvil?</span>
           <a

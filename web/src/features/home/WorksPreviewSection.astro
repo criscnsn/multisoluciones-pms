@@ -6,7 +6,7 @@ import SectionHeader from '../../components/ui/SectionHeader.astro';
 import { buildInstallationQuoteWhatsAppUrl } from '../catalog/utils/whatsapp';
 
 interface WorkPlaceholderItem {
-  slotLabel: string;
+  spec: string;
   title: string;
   placeholderNote: string;
   scopeHint: string;
@@ -14,14 +14,14 @@ interface WorkPlaceholderItem {
 
 const workPlaceholders: WorkPlaceholderItem[] = [
   {
-    slotLabel: 'Espacio reservado 01',
+    spec: 'PLAFÓN LISO · RETICULAR · CAJILLOS',
     title: 'Plafones y Techos Ligeros',
     placeholderNote:
       'Espacio destinado para fotografía de obra terminada o presentación de servicio de plafones lisos, registrables y cajillos.',
     scopeHint: 'Registro preparado para proyectos 2025 en adelante (hogar, comercio u obra).',
   },
   {
-    slotLabel: 'Espacio reservado 02',
+    spec: 'TABLAROCA · DUROCK · RECUBRIMIENTOS',
     title: 'Muros Divisorios y Forros',
     placeholderNote:
       'Espacio destinado para mostrar trabajos ejecutados o soluciones en muros de tablaroca, divisiones interiores y recubrimientos.',
@@ -29,7 +29,7 @@ const workPlaceholders: WorkPlaceholderItem[] = [
       'Disponible tanto para construcciones particulares como para proyectos de mayor escala.',
   },
   {
-    slotLabel: 'Espacio reservado 03',
+    spec: 'ADECUACIÓN · ALCANCE A MEDIDA',
     title: 'Diseño de Interiores y Proyectos',
     placeholderNote:
       'Espacio destinado para ficha destacada del portafolio (galería, planos y alcance) o servicios especiales a medida.',
@@ -43,7 +43,7 @@ const projectWhatsAppUrl = buildInstallationQuoteWhatsAppUrl();
 
 <section
   aria-labelledby="heading-obras"
-  class="w-full bg-[var(--color-surface-muted)] py-[var(--section-padding-y)] border-b border-[var(--color-border)]"
+  class="w-full bg-[var(--color-surface-muted)] bg-blueprint-light py-[var(--section-padding-y)] border-b border-[var(--color-border)]"
 >
   <Container>
     <div id="heading-obras">
@@ -54,31 +54,36 @@ const projectWhatsAppUrl = buildInstallationQuoteWhatsAppUrl();
         <a
           slot="action"
           href="/obras"
-          class="inline-flex items-center gap-1.5 min-h-[var(--touch-min)] text-sm font-bold text-[var(--color-brand-primary)] no-underline hover:underline"
+          class="group/works inline-flex items-center gap-1.5 min-h-[var(--touch-min)] text-sm font-bold text-[var(--color-brand-primary)] no-underline hover:underline"
         >
           <span>Ver sección de obras</span>
-          <span aria-hidden="true">&rarr;</span>
+          <span
+            aria-hidden="true"
+            class="inline-block transition-transform duration-150 group-hover/works:translate-x-1 motion-reduce:transform-none"
+          >
+            &rarr;
+          </span>
         </a>
       </SectionHeader>
     </div>
 
     <div
-      class="mt-5 grid grid-cols-1 md:grid-cols-3 border-t border-l border-[var(--color-border)] bg-[var(--color-surface)]"
+      class="mt-5 grid grid-cols-1 md:grid-cols-3 border-t-2 border-t-[var(--color-brand-primary)] border-l border-l-[var(--color-border)] bg-[var(--color-surface)]"
     >
       {
         workPlaceholders.map((item) => (
           <article class="flex flex-col justify-between gap-4 p-5 sm:p-6 border-r border-b border-[var(--color-border)]">
             <div class="space-y-4">
-              {/* Marcador visual limpio sin imágenes rotas ni fotos de stock falsas */}
+              {/* Encuadre arquitectónico con borde izquierdo rojo de 3px sin fotos de stock falsas */}
               <div
-                class="w-full aspect-[16/10] bg-[var(--color-surface-muted)] border border-dashed border-[var(--color-border)] p-4 flex flex-col items-center justify-center text-center gap-1"
+                class="w-full aspect-[16/10] bg-[var(--color-surface-muted)] bg-blueprint-light border border-[var(--color-border)] border-l-[3px] border-l-[var(--color-brand-accent-rule)] p-4 flex flex-col items-start justify-between text-left"
                 aria-hidden="true"
               >
-                <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-brand-primary)]">
-                  {item.slotLabel}
+                <span class="font-mono text-xs uppercase tracking-wider tabular-nums text-[var(--color-brand-primary)]">
+                  {item.spec}
                 </span>
-                <span class="text-xs text-[var(--color-text-muted)]">
-                  Fotografía de obra o servicio por definir
+                <span class="text-xs font-semibold text-[var(--color-text-muted)]">
+                  Espacio reservado · Fotografía de obra o servicio por definir
                 </span>
               </div>
 
