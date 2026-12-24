@@ -1,43 +1,66 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import imgCompuestos from '../../assets/categories/compuestos-banner.jpeg';
+import imgHerramientas from '../../assets/categories/herramientas-banner.jpeg';
+import imgPaneles from '../../assets/categories/paneles-banner.jpeg';
+import imgPlafones from '../../assets/categories/plafones-banner.jpeg';
+import imgPostes from '../../assets/categories/postes-y-perfiles-banner.jpeg';
+import imgTornilleria from '../../assets/categories/tornilleria-banner.jpeg';
 import Container from '../../components/ui/Container.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
 
 interface CategoryCardItem {
   name: string;
   href: string;
+  spec: string;
   summary: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
 }
 
 const featuredCategories: CategoryCardItem[] = [
   {
     name: 'Paneles',
     href: '/materiales/paneles',
+    image: imgPaneles,
+    spec: '1.22 x 2.44 m · 12.7 / 15.9 mm',
     summary: 'Paneles de yeso estándar, resistentes a humedad, fuego y tableros de cemento.',
   },
   {
     name: 'Postes y Perfiles',
     href: '/materiales/postes',
+    image: imgPostes,
+    spec: 'Cal. 26 · 22 · 20 (2.44 / 3.05 mtl)',
     summary:
       'Postes metálicos, canales de amarre, esquineros y perfiles estructurales galvanizados.',
   },
   {
     name: 'Plafones',
     href: '/materiales/plafones',
+    image: imgPlafones,
+    spec: '0.61 x 0.61 · 0.61 x 1.22 m',
     summary: 'Plafones registrables reticulares, acústicos, texturizados y suspensión.',
   },
   {
     name: 'Compuestos',
     href: '/materiales/compuestos',
+    image: imgCompuestos,
+    spec: '1.5 kg a 40 kg · Ready-Mix y Pastas',
     summary: 'Compuestos premezclados Ready-Mix, Base-Coat y pastas para tratamiento de juntas.',
   },
   {
     name: 'Tornillería',
     href: '/materiales/tornilleria',
+    image: imgTornilleria,
+    spec: 'Punta fina · Punta de broca',
     summary: 'Tornillos punta fina, punta de broca, fijación para cemento, taquetes y anclajes.',
   },
   {
     name: 'Herramientas',
     href: '/materiales/herramientas',
+    image: imgHerramientas,
+    spec: 'Instalación · Acabado · Medición',
     summary: 'Espátulas, charolas, tijeras de aviación, niveles láser y equipo de instalación.',
   },
 ];
@@ -45,51 +68,136 @@ const featuredCategories: CategoryCardItem[] = [
 
 <section
   aria-labelledby="heading-categorias"
-  class="w-full bg-[var(--color-surface)] py-[var(--section-padding-y)] border-b border-[var(--color-border)]"
+  class="w-full bg-[var(--color-surface)] py-[var(--section-padding-y)]"
 >
   <Container>
     <div id="heading-categorias">
       <SectionHeader
-        title="Categorías Principales de Materiales"
-        subtitle="Explora nuestras líneas de construcción ligera con medidas, calibres y fichas técnicas disponibles."
+        title="Productos Principales"
+        subtitle="Explora nuestras líneas de construcción con medidas, calibres y fichas técnicas disponibles."
       >
         <a
           slot="action"
           href="/materiales"
-          class="inline-flex items-center gap-1.5 min-h-[var(--touch-min)] text-sm font-bold text-[var(--color-brand-primary)] no-underline hover:underline"
+          class="group/all inline-flex items-center gap-1.5 min-h-[var(--touch-min)] text-sm font-bold text-[var(--color-brand-primary)] no-underline hover:underline"
         >
           <span>Ver todo el catálogo</span>
-          <span aria-hidden="true">&rarr;</span>
+          <span
+            aria-hidden="true"
+            class="inline-block transition-transform duration-150 group-hover/all:translate-x-1 motion-reduce:transform-none"
+          >
+            &rarr;
+          </span>
         </a>
       </SectionHeader>
     </div>
 
-    <!-- Retícula plana de 1px sin tarjetas anidadas ni numeración decorativa -->
+    <!-- Retícula Opción A: celdas a sangre con línea maestra superior 2px, cotas font-mono y hover mecánico -->
     <div
-      class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--color-border)]"
+      data-surface="dark"
+      class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t-2 border-t-[var(--color-brand-primary)] border-l border-l-[var(--color-border-on-dark)] bg-[var(--color-surface-dark)]"
     >
       {
         featuredCategories.map((cat) => (
           <a
             href={cat.href}
-            class="group flex flex-col justify-between gap-3.5 p-5 sm:p-6 bg-[var(--color-surface)] border-r border-b border-[var(--color-border)] no-underline transition-colors duration-100 hover:bg-[var(--color-surface-muted)] active:bg-[var(--color-surface-active)]"
+            class="mpms-cat-card group relative overflow-hidden min-h-[240px] sm:min-h-[260px] flex flex-col justify-between p-5 sm:p-6 border-r border-b border-[var(--color-border-on-dark)] bg-[var(--color-surface-dark)] text-[var(--color-text-inverse)] no-underline"
           >
-            <div class="space-y-1.5">
-              <h3 class="m-0 text-lg sm:text-xl font-bold text-[var(--color-brand-primary)] group-hover:text-[var(--color-brand-primary-hover)]">
-                {cat.name}
-              </h3>
-              <p class="m-0 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                {cat.summary}
+            {cat.image ? (
+              <>
+                <Image
+                  src={cat.image}
+                  alt={cat.imageAlt ?? `Materiales de la categoría ${cat.name}`}
+                  widths={[480, 768]}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transform-none"
+                />
+                <div class="mpms-cat-card__veil absolute inset-0" aria-hidden="true" />
+              </>
+            ) : (
+              <div
+                class="mpms-cat-card__fallback bg-blueprint-dark absolute inset-0"
+                aria-hidden="true"
+              />
+            )}
+
+            {/* Marca técnica de escuadra en esquina superior derecha */}
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute top-3.5 right-3.5 z-10 w-3 h-3 border-t border-r border-[var(--color-border-on-dark)] transition-colors duration-150 group-hover:border-[var(--color-text-inverse-muted)]"
+            />
+
+            {/* Cota técnica superior izquierda en font-mono */}
+            <div class="relative z-10 pr-6">
+              <p class="m-0 pl-2.5 border-l-2 border-[var(--color-brand-accent-rule)] font-mono text-xs uppercase tracking-wider tabular-nums text-[var(--color-text-inverse-muted)]">
+                {cat.spec}
               </p>
             </div>
 
-            <span class="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-brand-primary)] group-hover:underline">
-              <span>Ver materiales</span>
-              <span aria-hidden="true">&rarr;</span>
-            </span>
+            {/* Bloque inferior con nombre, descripción y enlace con desplazamiento seco de 4px */}
+            <div class="relative z-10 mt-6 space-y-2">
+              <h3 class="m-0 text-xl sm:text-[1.35rem] font-bold leading-snug text-[var(--color-text-inverse)]">
+                {cat.name}
+              </h3>
+              <p class="m-0 text-sm leading-relaxed text-[var(--color-text-inverse-muted)]">
+                {cat.summary}
+              </p>
+              <span class="pt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-text-inverse)]">
+                <span>Ver materiales</span>
+                <span
+                  aria-hidden="true"
+                  class="inline-block transition-transform duration-150 group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transform-none"
+                >
+                  &rarr;
+                </span>
+              </span>
+            </div>
+
+            {/* Barra inferior roja mecánica de 4px en hover/focus */}
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1 bg-[var(--color-brand-accent-rule)] opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+            />
           </a>
         ))
       }
     </div>
   </Container>
 </section>
+
+<style>
+  .mpms-cat-card__veil {
+    background: linear-gradient(
+      to top,
+      var(--color-cat-overlay-bottom) 0%,
+      var(--color-cat-overlay-mid) 38%,
+      var(--color-cat-overlay-clear) 60%,
+      var(--color-cat-overlay-clear) 82%,
+      var(--color-cat-overlay-top) 90%
+    );
+    transition: opacity 250ms ease-out;
+  }
+
+  .mpms-cat-card:hover .mpms-cat-card__veil,
+  .mpms-cat-card:focus-visible .mpms-cat-card__veil {
+    opacity: 0.88;
+  }
+
+  .mpms-cat-card__fallback {
+    background-color: var(--color-surface-dark);
+    background-image:
+      linear-gradient(135deg, transparent 35%, var(--color-category-fallback-wash) 100%),
+      linear-gradient(to right, var(--color-blueprint-line-dark) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-blueprint-line-dark) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      var(--blueprint-grid-size) var(--blueprint-grid-size),
+      var(--blueprint-grid-size) var(--blueprint-grid-size);
+  }
+
+  .mpms-cat-card:hover .mpms-cat-card__fallback,
+  .mpms-cat-card:focus-visible .mpms-cat-card__fallback {
+    background-color: var(--color-surface-dark-muted);
+  }
+</style>
