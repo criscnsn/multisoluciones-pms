@@ -17,17 +17,29 @@
   /* Rojo puro del marco del logo (#fe0101 -> 4.02:1 >= 3:1; SOLO para líneas/bordes estructurales) */
   --color-brand-accent-rule: #fe0101;
 
-  /* Superficies neutras y velos oscuros de contraste */
+  /* Superficies neutras, oscuras y velos de contraste */
   --color-surface: #ffffff;
   --color-surface-muted: #f3f4f6;
   --color-surface-active: #e5e7eb;
   --color-surface-dark: #0a1628;
   --color-surface-dark-muted: #12223d;
-  --color-hero-overlay-solid: rgba(10, 22, 40, 0.88);
+  --color-hero-overlay-solid: rgba(10, 22, 40, 0.9);
   --color-hero-overlay-mid: rgba(10, 22, 40, 0.68);
   --color-hero-overlay-fade: rgba(10, 22, 40, 0.28);
+  --color-category-fallback-wash: rgba(0, 40, 99, 0.45);
 
-  /* Bordes y líneas divisoras (retícula industrial 1px) */
+  /* Velo ligero para tarjetas de categoría (ventana abierta al centro + contraste en textos) */
+  --color-cat-overlay-bottom: rgba(10, 22, 40, 0.86);
+  --color-cat-overlay-mid: rgba(10, 22, 40, 0.56);
+  --color-cat-overlay-clear: rgba(10, 22, 40, 0.14);
+  --color-cat-overlay-top: rgba(10, 22, 40, 0.58);
+
+  /* Textura arquitectónica milimétrica en CSS puro (opacidad <= 5%) */
+  --color-blueprint-line-light: rgba(0, 40, 99, 0.045);
+  --color-blueprint-line-dark: rgba(255, 255, 255, 0.05);
+  --blueprint-grid-size: 24px;
+
+  /* Bordes y líneas divisoras (retícula industrial 1px y marcos maestros) */
   --color-border: #d5dae2;
   --color-border-strong: #14181f;
   --color-border-on-dark: #243859;

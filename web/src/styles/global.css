@@ -34,6 +34,26 @@
   }
 }
 
+/* Utilerías de plano arquitectónico en CSS puro (0 KB de imágenes, opacidad <= 5%) */
+.bg-blueprint-light {
+  background-image:
+    linear-gradient(to right, var(--color-blueprint-line-light) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-blueprint-line-light) 1px, transparent 1px);
+  background-size: var(--blueprint-grid-size) var(--blueprint-grid-size);
+}
+
+.bg-blueprint-dark {
+  background-image:
+    linear-gradient(to right, var(--color-blueprint-line-dark) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-blueprint-line-dark) 1px, transparent 1px);
+  background-size: var(--blueprint-grid-size) var(--blueprint-grid-size);
+}
+
+.bg-blueprint-dark :focus-visible,
+[data-surface='dark'] :focus-visible {
+  outline-color: var(--color-text-inverse);
+}
+
 /* Enlace de salto al contenido principal (accesibilidad) */
 .skip-link {
   position: absolute;

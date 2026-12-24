@@ -3,12 +3,13 @@ interface Props {
   title: string;
   subtitle?: string;
   headingLevel?: 'h1' | 'h2';
+  inverse?: boolean;
 }
 
-const { title, subtitle, headingLevel: Heading = 'h2' } = Astro.props;
+const { title, subtitle, headingLevel: Heading = 'h2', inverse = false } = Astro.props;
 ---
 
-<div class="mpms-section-header">
+<div class:list={['mpms-section-header', inverse && 'mpms-section-header--inverse']}>
   <div class="mpms-section-header__copy">
     <Heading class="mpms-section-header__title">{title}</Heading>
     {subtitle && <p class="mpms-section-header__subtitle">{subtitle}</p>}
@@ -49,5 +50,13 @@ const { title, subtitle, headingLevel: Heading = 'h2' } = Astro.props;
     margin: 0.375rem 0 0;
     font-size: clamp(0.95rem, 1.2vw, 1.0625rem);
     color: var(--color-text-muted);
+  }
+
+  .mpms-section-header--inverse .mpms-section-header__title {
+    color: var(--color-text-inverse);
+  }
+
+  .mpms-section-header--inverse .mpms-section-header__subtitle {
+    color: var(--color-text-inverse-muted);
   }
 </style>
