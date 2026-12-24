@@ -1,10 +1,8 @@
 ---
-import Button from '../../components/ui/Button.astro';
 import Container from '../../components/ui/Container.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
 
 interface CategoryCardItem {
-  indexLabel: string;
   name: string;
   href: string;
   summary: string;
@@ -12,38 +10,32 @@ interface CategoryCardItem {
 
 const featuredCategories: CategoryCardItem[] = [
   {
-    indexLabel: '01',
     name: 'Paneles',
     href: '/materiales/paneles',
     summary: 'Paneles de yeso estándar, resistentes a humedad, fuego y tableros de cemento.',
   },
   {
-    indexLabel: '02',
     name: 'Postes y Perfiles',
     href: '/materiales/postes',
     summary:
       'Postes metálicos, canales de amarre, esquineros y perfiles estructurales galvanizados.',
   },
   {
-    indexLabel: '03',
     name: 'Plafones',
     href: '/materiales/plafones',
     summary: 'Plafones registrables reticulares, acústicos, texturizados y suspensión.',
   },
   {
-    indexLabel: '04',
     name: 'Compuestos',
     href: '/materiales/compuestos',
     summary: 'Compuestos premezclados Ready-Mix, Base-Coat y pastas para tratamiento de juntas.',
   },
   {
-    indexLabel: '05',
     name: 'Tornillería',
     href: '/materiales/tornilleria',
     summary: 'Tornillos punta fina, punta de broca, fijación para cemento, taquetes y anclajes.',
   },
   {
-    indexLabel: '06',
     name: 'Herramientas',
     href: '/materiales/herramientas',
     summary: 'Espátulas, charolas, tijeras de aviación, niveles láser y equipo de instalación.',
@@ -58,7 +50,6 @@ const featuredCategories: CategoryCardItem[] = [
   <Container>
     <div id="heading-categorias">
       <SectionHeader
-        eyebrow="Catálogo Técnico"
         title="Categorías Principales de Materiales"
         subtitle="Explora nuestras líneas de construcción ligera con medidas, calibres y fichas técnicas disponibles."
       >
@@ -73,7 +64,7 @@ const featuredCategories: CategoryCardItem[] = [
       </SectionHeader>
     </div>
 
-    <!-- Retícula plana de 1px sin tarjetas anidadas -->
+    <!-- Retícula plana de 1px sin tarjetas anidadas ni numeración decorativa -->
     <div
       class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--color-border)]"
     >
@@ -81,12 +72,9 @@ const featuredCategories: CategoryCardItem[] = [
         featuredCategories.map((cat) => (
           <a
             href={cat.href}
-            class="group flex flex-col justify-between gap-4 p-6 lg:p-7 bg-[var(--color-surface)] border-r border-b border-[var(--color-border)] no-underline transition-colors duration-100 hover:bg-[var(--color-surface-muted)] active:bg-[var(--color-surface-active)]"
+            class="group flex flex-col justify-between gap-3.5 p-5 sm:p-6 bg-[var(--color-surface)] border-r border-b border-[var(--color-border)] no-underline transition-colors duration-100 hover:bg-[var(--color-surface-muted)] active:bg-[var(--color-surface-active)]"
           >
-            <div class="space-y-2">
-              <span class="block text-xs font-bold tracking-widest text-[var(--color-text-muted)]">
-                {cat.indexLabel}
-              </span>
+            <div class="space-y-1.5">
               <h3 class="m-0 text-lg sm:text-xl font-bold text-[var(--color-brand-primary)] group-hover:text-[var(--color-brand-primary-hover)]">
                 {cat.name}
               </h3>
@@ -102,12 +90,6 @@ const featuredCategories: CategoryCardItem[] = [
           </a>
         ))
       }
-    </div>
-
-    <div class="mt-8 flex justify-start">
-      <Button variant="secondary" size="lg" href="/materiales">
-        <span>Abrir catálogo completo de materiales</span>
-      </Button>
     </div>
   </Container>
 </section>

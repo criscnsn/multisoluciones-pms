@@ -45,7 +45,7 @@ export const projectWorkType = defineType({
       type: 'number',
       initialValue: 2026,
       validation: (Rule) =>
-        Rule.required().integer().min(2026).error('El año debe ser 2026 en adelante.'),
+        Rule.required().integer().min(2025).error('El año debe ser 2025 en adelante.'),
     }),
     defineField({
       name: 'workType',

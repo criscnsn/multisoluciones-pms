@@ -2,13 +2,13 @@
 import { Image } from 'astro:assets';
 import logoHeader from '../../assets/logo-mpms-header.png';
 import { companyConfig } from '../../config/company';
-import { buildWhatsAppUrl } from '../../features/catalog/utils/whatsapp';
+import { buildGeneralQuoteWhatsAppUrl } from '../../features/catalog/utils/whatsapp';
 import BrandIcons from '../ui/BrandIcons.astro';
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 
 const currentPath = Astro.url.pathname;
-const whatsappQuoteUrl = buildWhatsAppUrl();
+const whatsappQuoteUrl = buildGeneralQuoteWhatsAppUrl();
 
 interface NavItem {
   label: string;

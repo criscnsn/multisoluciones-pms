@@ -1,0 +1,147 @@
+---
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import Button from '../components/ui/Button.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import { companyConfig } from '../config/company';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pillars = [
+  {
+    title: 'Suministro de Construcción Ligera',
+    description:
+      'Comercializamos tablaroca, paneles de yeso y cemento, perfiles galvanizados (canales, postes y ángulos), sistemas de suspensión, plafones, pastas, compuestos, yeso, tornillería y herramienta especializada.',
+  },
+  {
+    title: 'Soluciones e Instalaciones a Medida',
+    description:
+      'Ejecutamos trabajos con sistemas ligeros: plafones, muros divisorios, forros y diseño de interiores. Atendemos desde proyectos particulares en casa o negocio hasta requerimientos de obra comercial.',
+  },
+  {
+    title: 'Calidad y Respaldo Técnico',
+    description:
+      'Trabajamos con marcas originales como Panel Rey y acompañamos cada pedido con orientación clara en calibres, medidas y fichas técnicas de fabricante para evitar mermas y retrasos.',
+  },
+];
+---
+
+<BaseLayout
+  title={`Sobre Nosotros | ${companyConfig.name}`}
+  description="Conoce a Multisoluciones Plafones y Muros del Sur: filosofía de trabajo, suministro de materiales para construcción ligera y ejecución de plafones y muros en el sureste."
+>
+  <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Sobre Nosotros' }]} />
+
+  <!-- Presentación de la empresa -->
+  <section
+    class="w-full bg-[var(--color-surface)] py-[var(--section-padding-y)] border-b border-[var(--color-border)]"
+  >
+    <Container>
+      <SectionHeader
+        headingLevel="h1"
+        title="Sobre Nosotros"
+        subtitle="Especialistas en venta de materiales para construcción ligera e instalación de plafones, muros divisorios y diseño de interiores."
+      />
+
+      <!-- Frase insignia de los ideales de la empresa -->
+      <figure
+        class="m-0 mt-5 p-6 sm:p-10 bg-[var(--color-brand-primary)] text-[var(--color-text-inverse)] border-l-4 border-[var(--color-brand-accent-rule)]"
+      >
+        <blockquote class="m-0">
+          <p
+            class="m-0 text-xl sm:text-3xl lg:text-[2.125rem] font-bold leading-snug text-[var(--color-text-inverse)]"
+          >
+            &ldquo;La paciencia es una virtud, la eficiencia una responsabilidad.&rdquo;
+          </p>
+        </blockquote>
+        <figcaption
+          class="mt-3 text-sm sm:text-base text-[var(--color-text-inverse-muted)] max-w-3xl"
+        >
+          En cada proyecto y en cada pedido en mostrador, escuchamos con detenimiento lo que tu obra
+          requiere y respondemos con orden, claridad técnica y entrega puntual.
+        </figcaption>
+      </figure>
+
+      <!-- Presentación corporativa -->
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
+        <div
+          class="lg:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed text-[var(--color-text)]"
+        >
+          <p class="m-0">
+            <strong>{companyConfig.name}</strong> nace con un propósito claro: ofrecer en un mismo lugar
+            tanto el abastecimiento confiable de materiales para sistemas ligeros como la capacidad técnica
+            para llevar a cabo instalaciones limpias y duraderas.
+          </p>
+          <p class="m-0">
+            Atendemos tanto a contratistas, arquitectos e instaladores que buscan especificaciones
+            exactas en calibres y rendimientos, como a clientes particulares que desean construir un
+            muro divisorio, renovar un techo con plafón o dar forma a un proyecto de diseño interior
+            sin complicaciones técnicas.
+          </p>
+          <p class="m-0 text-[var(--color-text-muted)]">
+            Nuestro enfoque combina el suministro de materiales de fabricantes reconocidos con
+            alcance logístico hacia Yucatán, Campeche, Quintana Roo y Tabasco, manteniendo siempre
+            servicio directo y calidad en cada entrega.
+          </p>
+        </div>
+
+        <aside
+          aria-label="Enfoque operativo"
+          class="lg:col-span-5 p-6 bg-[var(--color-surface-muted)] border border-[var(--color-border)] space-y-3.5 self-start"
+        >
+          <h2
+            class="m-0 text-base font-bold uppercase tracking-wide text-[var(--color-brand-primary)]"
+          >
+            Nuestro Enfoque en Obra
+          </h2>
+          <ul class="m-0 pl-5 space-y-2 text-sm leading-relaxed text-[var(--color-text)]">
+            <li>Suministro integral de sistemas ligeros en un solo punto de abasto.</li>
+            <li>Orientación práctica para constructores y clientes sin formación técnica.</li>
+            <li>Fichas técnicas de fabricantes para respaldar especificaciones de proyecto.</li>
+            <li>Ejecución de soluciones constructivas adaptadas a la escala de cada espacio.</li>
+          </ul>
+        </aside>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Pilares operativos -->
+  <section
+    aria-labelledby="heading-pilares"
+    class="w-full bg-[var(--color-surface-muted)] py-[var(--section-padding-y)]"
+  >
+    <Container>
+      <div id="heading-pilares">
+        <SectionHeader
+          title="Materiales y Soluciones en Construcción Ligera"
+          subtitle="Respaldamos cada etapa del proyecto, desde la selección del material hasta la ejecución."
+        />
+      </div>
+
+      <div
+        class="mt-5 grid grid-cols-1 md:grid-cols-3 border-t border-l border-[var(--color-border)] bg-[var(--color-surface)]"
+      >
+        {
+          pillars.map((pillar) => (
+            <div class="p-6 lg:p-7 border-r border-b border-[var(--color-border)] space-y-2">
+              <h3 class="m-0 text-lg font-bold text-[var(--color-brand-primary)]">
+                {pillar.title}
+              </h3>
+              <p class="m-0 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                {pillar.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <Button variant="primary" size="lg" href="/materiales">
+          <span>Explorar Catálogo de Materiales</span>
+        </Button>
+        <Button variant="secondary" size="lg" href="/obras">
+          <span>Ver Sección de Obras</span>
+        </Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

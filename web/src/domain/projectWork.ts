@@ -13,7 +13,7 @@ export const ProjectWorkSchema = z
     id: z.string().min(1),
     title: z.string().min(1),
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-    year: z.number().int().min(2026),
+    year: z.number().int().min(2025),
     workType: z.enum(['plafones', 'muros-divisorios', 'diseno-interiores', 'otro']),
     location: z.string().optional(),
     description: z.string().min(1),

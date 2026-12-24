@@ -4,6 +4,22 @@ Todos los cambios relevantes de arquitectura, diseño, datos y seguridad de **Mu
 
 ---
 
+## [Fase 1 - Bloque 1C] - 2026-12-23
+### Agregado
+- **Sección de Obras en Portada (`web/src/features/home/WorksPreviewSection.astro`):** 3 espacios reservados limpios con marcadores visuales (*placeholders*) indicando dónde irán obras ejecutadas o servicios de instalación (plafones, muros divisorios y diseño de interiores) sin fotos falsas de stock.
+- **Sección de Ubicación en Mérida (`web/src/features/home/LocationSection.astro`):** Bloque definitivo `id="ubicacion"` con enlace oficial exacto (`https://maps.app.goo.gl/jPmFYBPhdKV1Sm5S8`), `iframe` con el pin oficial resaltado del negocio en Google Maps (`loading="lazy"`), horarios diferenciados, teléfono/WhatsApp y respaldo directo para redes móviles de obra (`RNF-08`).
+- **Cotización rápida de envío por destino (`CoverageSection.astro`, `whatsapp.ts`):** Barra `"Quiero cotizar un envío a:"` con 4 botones directos de WhatsApp (`Yucatán`, `Campeche`, `Cancún`, `Tabasco`) que envían mensajes personalizados por estado/ciudad.
+- **Página Sobre Nosotros (`web/src/pages/sobre-nosotros.astro`):** Presentación empresarial con `Breadcrumbs`, bloque destacado de la filosofía institucional (*"La paciencia es una virtud, la eficiencia una responsabilidad"*) y pilares de suministro/instalación, sin duplicar bloques de contacto.
+- **Aviso de Privacidad Integral (`web/src/pages/aviso-de-privacidad.astro`):** Cumplimiento completo del Art. 15 de la LFPDPPP vigente (declaración expresa de no recabar datos sensibles, finalidades primarias, ausencia de cookies publicitarias, transparencia sobre servicios externos, procedimiento gratuito ARCO con plazos de 20 y 15 días hábiles, REPEP PROFECO y Secretaría Anticorrupción y Buen Gobierno), maquetado en 2 columnas (`4 + 8`) en PC con índice lateral navegable.
+
+### Modificado
+- **Centralización total de mensajes de WhatsApp (`web/src/features/catalog/utils/whatsapp.ts`):** Todos los textos y generadores contextuales (`buildGeneralQuoteWhatsAppUrl`, `buildProductQuoteWhatsAppUrl`, `buildShippingQuoteWhatsAppUrl`, `buildInstallationQuoteWhatsAppUrl`, `buildBranchPickupWhatsAppUrl`) viven en un único módulo probado en Vitest (`6` pruebas), eliminando cadenas sueltas en componentes `.astro`.
+- **Limpieza visual de encabezados y tarjetas:** Eliminados los pre-subtítulos decorativos (`eyebrow` / `overline`) en `SectionHeader.astro`, `HeroCarousel.astro` y páginas internas (conservando únicamente `"Línea Principal en Sistemas Ligeros"` en el bloque de Panel Rey), así como la numeración `01..06` y el botón inferior redundante en `CategorySummarySection.astro`.
+- **Soporte de año `2025+` para Obras (`web/src/domain/projectWork.ts`, `studio/schemas/projectWork.ts`, `studio/deskStructure.ts`):** Ampliado el rango mínimo de año de `2026` a `2025` para permitir registrar proyectos de 2025 en adelante.
+- **Ancla de Ubicación (`Footer.astro`, `index.astro`):** Integrados `WorksPreviewSection` y `LocationSection` en la portada y retirado el `id="ubicacion"` temporal del Footer para mantener IDs únicos en el DOM.
+
+---
+
 ## [Fase 1 - Bloque 1B] - 2026-12-23
 ### Agregado
 - **Página `404.astro` base (`web/src/pages/404.astro`):** Vista personalizada (`noindex`) con botones directos para volver al Inicio o cotizar por WhatsApp.

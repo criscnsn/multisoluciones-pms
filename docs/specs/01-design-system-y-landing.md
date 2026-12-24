@@ -5,7 +5,7 @@ Construir la identidad visual industrial, el cascarón de navegación y la pági
 
 - **Bloque 1A (Completado):** CI en GitHub Actions, tokens semánticos extraídos de `logo_mpms.png` y de plataformas oficiales, componentes UI base (`BrandIcons`, `Button`, `Container` a `1440px`, `SectionHeader`, `Breadcrumbs`), utilería sanitizada de WhatsApp + tests Vitest, `BaseLayout.astro`, `Header.astro` adaptativo y `Footer.astro` de 4 columnas.
 - **Bloque 1B (Completado):** Hero edge-to-edge con carrusel *fade* de 3 diapositivas, resumen de 6 categorías principales, cobertura peninsular (Yucatán, Campeche, Quintana Roo y Tabasco) y bloque de marcas comercializadas (Panel Rey + grilla tipográfica de marcas del catálogo).
-- **Bloque 1C (Pendiente):** Sección destacada de obras, ubicación en Mérida (mapa diferido `loading="lazy"` + botón directo a Google Maps), `/aviso-de-privacidad` (LFPDPPP) y página `404.astro`.
+- **Bloque 1C (Completado):** Sección de obras con espacios reservados en *placeholder* y soporte `2025+` en esquemas, ubicación en Mérida con mapa diferido `loading="lazy"` + botón oficial de Google Maps, `/sobre-nosotros` (con filosofía empresarial), `/aviso-de-privacidad` (LFPDPPP) y página `404.astro`.
 
 ---
 
@@ -29,11 +29,12 @@ Extraídos directamente de `web/public/logo_mpms.png` y de las plataformas exter
 - Prohibición estricta del carácter raya larga (*em-dash*, `U+2014`) en textos visibles, títulos, `aria-label`, breadcrumbs y documentación.
 - `border-radius: 0px` (`--radius-none`) en botones, menús, contenedores, indicadores del carrusel y retículas; 3 estados explícitos (`base`, `:hover`, `:active`) y área táctil mínima de `44x44px`.
 
-### 2.3. Datos Reales de Contacto (`web/src/config/company.ts`)
-- **WhatsApp y teléfono único de cotizaciones:** `+52 999 570 6673` (`529995706673`).
+### 2.3. Datos Reales de Contacto y Mensajería Centralizada (`company.ts` y `whatsapp.ts`)
+- **WhatsApp y teléfono único de cotizaciones:** `+52 999 570 6673` (`529995706673`). Todos los mensajes contextuales (consulta general, producto específico, envío por destino a Yucatán/Campeche/Cancún/Tabasco, proyecto de instalación y recolección en sucursal) viven centralizados exclusivamente en `web/src/features/catalog/utils/whatsapp.ts` (ningún componente `.astro` define textos sueltos de WhatsApp).
 - **Horario:** `Lunes a viernes 8:30 a.m. a 5:30 p.m. · Sábados 8:30 a.m. a 1:30 p.m.`
 - **Correo electrónico:** Omitido de la web pública por decisión de negocio (`billingEmail` opcional en dominio y Sanity).
-- **Enlaces externos verificados:** Google Maps y Facebook oficial con `target="_blank" rel="noopener noreferrer"`.
+- **Enlaces externos verificados:** Enlace exacto al perfil del negocio en Google Maps (`https://maps.app.goo.gl/jPmFYBPhdKV1Sm5S8`) + `embed` oficial con pin resaltado (`0x8f567301d39b88cd:0x3c3ad851a9cddf93`) y Facebook oficial con `target="_blank" rel="noopener noreferrer"`.
+- **Limpieza de encabezados:** Eliminados todos los pre-subtítulos decorativos (`eyebrow` / `overline`) y numeraciones de tarjetas para evitar ruido y espacio muerto, conservando únicamente la etiqueta funcional `"Línea Principal en Sistemas Ligeros"` dentro del bloque de Panel Rey.
 - **Marcas comercializadas:** `Panel Rey` destacada con logotipo oficial (`web/src/assets/logo-panelrey.png`) y tokens dedicados (`--color-brand-panelrey*` con contraste WCAG AAA) + grilla tipográfica ordenada de marcas presentes en el catálogo (`USG Tablaroca / Durock`, `Armstrong`, `Owens Corning`, `Capsa`, `Pinturas Doal`, `DeWalt`, `Truper`).
 
 ---
@@ -51,7 +52,7 @@ Extraídos directamente de `web/public/logo_mpms.png` y de las plataformas exter
 - [x] **DoD-1B.1 (Hero Carousel fade):** Carrusel *fade* edge-to-edge de 3 diapositivas sin breadcrumbs en portada, con un único `<h1>` en la diapositiva 1 (`<h2>` de igual escala en 2 y 3), `loading="eager"` + `fetchpriority="high"` en la primera foto, indicadores clicables (`>= 44x44px`), velo de contraste AA, pausa en interacción y respeto a `prefers-reduced-motion`.
 - [x] **DoD-1B.2 (Categorías, Cobertura y Marcas):** Retícula plana de `1px` sin tarjetas anidadas para 6 categorías reales (`/materiales/paneles`, `/materiales/postes`, `/materiales/plafones`, `/materiales/compuestos`, `/materiales/tornilleria`, `/materiales/herramientas`), banda `#cobertura` en 4 columnas para Yucatán, Campeche, Quintana Roo y Tabasco, y bloque de marcas con logotipo oficial de Panel Rey + grilla tipográfica.
 
-### Bloque 1C: Obras, Ubicación, Legal y 404
-- [ ] **DoD-1C.1:** Bloque de obras + sección de ubicación en Mérida con mapa `loading="lazy"` y botón oficial directo a Google Maps.
-- [ ] **DoD-1C.2:** Rutas `/aviso-de-privacidad` (LFPDPPP / derechos ARCO) y `404.astro` (con `Breadcrumbs.astro` en páginas internas).
-- [ ] **DoD-1C.3:** Verificación responsive integral en `375px` y `1440px` sin desbordamiento horizontal ni errores de consola.
+### Bloque 1C: Obras, Ubicación, Sobre Nosotros, Legal y 404
+- [x] **DoD-1C.1 (Obras y Ubicación):** `WorksPreviewSection.astro` implementada con 3 espacios reservados limpios en *placeholder* y esquemas `projectWork` preparados para `2025+` en dominio y Sanity; `LocationSection.astro` con `id="ubicacion"`, mapa `loading="lazy"` con respaldo seguro y botones oficiales de Google Maps y WhatsApp.
+- [x] **DoD-1C.2 (Páginas transversales):** Rutas `/sobre-nosotros` (presentación corporativa con la frase institucional sin repetir bloques de contacto), `/aviso-de-privacidad` (LFPDPPP / derechos ARCO) y `404.astro` implementadas con `Breadcrumbs.astro` en páginas internas.
+- [x] **DoD-1C.3 (Verificación integral de cierre Fase 1):** `npm run typecheck`, `npm run lint`, `npm run test` y `npm --prefix web run build` pasan con `0` errores generando `/`, `/sobre-nosotros`, `/aviso-de-privacidad` y `/404.html` sin desbordamiento horizontal ni rayas largas.

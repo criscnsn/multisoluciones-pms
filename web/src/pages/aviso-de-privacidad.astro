@@ -1,0 +1,286 @@
+---
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import Button from '../components/ui/Button.astro';
+import Container from '../components/ui/Container.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import { companyConfig } from '../config/company';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sectionsNav = [
+  { id: 'responsable', label: '1. Identidad y domicilio del responsable' },
+  { id: 'datos-recabados', label: '2. Datos personales que pueden recabarse' },
+  { id: 'finalidades', label: '3. Finalidades y transferencias' },
+  { id: 'analitica-terceros', label: '4. Analítica, cookies y servicios externos' },
+  { id: 'derechos-arco', label: '5. Limitación de uso y Derechos ARCO' },
+  { id: 'cambios-aviso', label: '6. Avisos técnicos y actualizaciones' },
+];
+---
+
+<BaseLayout
+  title={`Aviso de Privacidad | ${companyConfig.name}`}
+  description="Aviso de Privacidad Integral conforme a la LFPDPPP vigente en México sobre el tratamiento de datos personales y ejercicio de Derechos ARCO."
+>
+  <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Aviso de Privacidad' }]} />
+
+  <section class="w-full bg-[var(--color-surface)] py-[var(--section-padding-y)]">
+    <Container>
+      <SectionHeader
+        headingLevel="h1"
+        title="Aviso de Privacidad Integral"
+        subtitle="Información sobre el uso, resguardo y protección de los datos personales que compartes voluntariamente con nosotros."
+      />
+
+      <!-- Distribución a 2 columnas en PC (4 + 8) para aprovechar el contenedor de 1440px sin espacio muerto -->
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Columna lateral (PC): Índice navegable y ficha de síntesis legal -->
+        <aside
+          aria-label="Índice y resumen del Aviso de Privacidad"
+          class="lg:col-span-4 lg:sticky lg:top-28 space-y-5"
+        >
+          <nav
+            aria-label="Secciones del aviso"
+            class="p-5 bg-[var(--color-surface-muted)] border border-[var(--color-border)] space-y-3"
+          >
+            <h2
+              class="m-0 text-sm font-bold uppercase tracking-wider text-[var(--color-brand-primary)]"
+            >
+              Contenido del Aviso
+            </h2>
+            <ol class="m-0 p-0 list-none space-y-1.5 text-sm">
+              {
+                sectionsNav.map((sec) => (
+                  <li>
+                    <a
+                      href={`#${sec.id}`}
+                      class="inline-flex items-center min-h-8 text-[var(--color-text)] font-medium no-underline hover:text-[var(--color-brand-primary)] hover:underline"
+                    >
+                      {sec.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </nav>
+
+          <div
+            class="p-5 bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 text-xs sm:text-sm"
+          >
+            <h2
+              class="m-0 text-sm font-bold uppercase tracking-wider text-[var(--color-brand-primary)]"
+            >
+              Síntesis de Derechos ARCO
+            </h2>
+            <p class="m-0 text-[var(--color-text-muted)]">
+              <strong class="text-[var(--color-text)]">Costo del trámite:</strong> Gratuito.
+            </p>
+            <p class="m-0 text-[var(--color-text-muted)]">
+              <strong class="text-[var(--color-text)]">Plazo de respuesta:</strong> Máximo 20 días hábiles.
+            </p>
+            <p class="m-0 text-[var(--color-text-muted)]">
+              <strong class="text-[var(--color-text)]">Plazo de ejecución:</strong> 15 días hábiles adicionales
+              de resultar procedente.
+            </p>
+            <p class="m-0 text-[var(--color-text-muted)]">
+              <strong class="text-[var(--color-text)]">Última actualización:</strong> diciembre de 2026.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Columna principal: Texto legal completo conforme al Art. 15 LFPDPPP vigente -->
+        <article
+          class="lg:col-span-8 space-y-6 text-sm sm:text-base leading-relaxed text-[var(--color-text)]"
+        >
+          <section
+            id="responsable"
+            class="scroll-mt-28 p-5 sm:p-6 bg-[var(--color-surface-muted)] border border-[var(--color-border)] space-y-2"
+          >
+            <h2 class="m-0 text-base sm:text-lg font-bold text-[var(--color-brand-primary)]">
+              1. Identidad y domicilio del responsable
+            </h2>
+            <p class="m-0">
+              {
+                companyConfig.fiscalName !== companyConfig.name ? (
+                  <>
+                    <strong>{companyConfig.fiscalName}</strong>, comercialmente conocido como{' '}
+                    <strong>{companyConfig.name}</strong>,
+                  </>
+                ) : (
+                  <strong>{companyConfig.name}</strong>
+                )
+              }{' '}
+              con domicilio en <strong>{companyConfig.address.full}</strong>, es responsable del
+              tratamiento y protección de los datos personales que usted proporcione de forma
+              voluntaria, en cumplimiento con la Ley Federal de Protección de Datos Personales en
+              Posesión de los Particulares (LFPDPPP).
+            </p>
+          </section>
+
+          <section
+            id="datos-recabados"
+            class="scroll-mt-28 p-5 sm:p-6 border border-[var(--color-border)] space-y-3"
+          >
+            <h2 class="m-0 text-base sm:text-lg font-bold text-[var(--color-brand-primary)]">
+              2. Datos personales que pueden recabarse
+            </h2>
+            <p class="m-0">
+              Este sitio web es de carácter informativo y de catálogo: no solicita registro de
+              cuentas, no procesa pagos ni recopila datos bancarios en línea. Los únicos datos
+              personales que podemos recibir son los que usted comparta voluntariamente al
+              contactarnos por WhatsApp, llamada telefónica, correo electrónico proporcionado para
+              facturación o directamente en sucursal:
+            </p>
+            <ul class="m-0 pl-5 space-y-1.5 text-[var(--color-text-muted)]">
+              <li>Nombre completo o razón social.</li>
+              <li>Número telefónico de contacto.</li>
+              <li>Ubicación o domicilio de entrega para cotizar logística de envío.</li>
+              <li>
+                Datos fiscales y Constancia de Situación Fiscal, únicamente cuando usted solicite la
+                emisión de factura electrónica (CFDI).
+              </li>
+            </ul>
+            <p class="m-0 font-semibold text-[var(--color-text)]">
+              {companyConfig.name} no recaba datos personales sensibles.
+            </p>
+          </section>
+
+          <section
+            id="finalidades"
+            class="scroll-mt-28 p-5 sm:p-6 border border-[var(--color-border)] space-y-3"
+          >
+            <h2 class="m-0 text-base sm:text-lg font-bold text-[var(--color-brand-primary)]">
+              3. Finalidades del tratamiento y transferencias
+            </h2>
+            <p class="m-0">
+              Sus datos personales serán utilizados exclusivamente para las siguientes{' '}
+              <strong>finalidades primarias</strong>, necesarias para atender su solicitud y la
+              relación comercial:
+            </p>
+            <ul class="m-0 pl-5 space-y-1.5 text-[var(--color-text-muted)]">
+              <li>
+                Elaborar y dar seguimiento a cotizaciones de materiales o trabajos de instalación.
+              </li>
+              <li>
+                Confirmar existencias y coordinar entregas en{' '}
+                {companyConfig.coverageAreas.slice(0, -1).join(', ')} y{' '}
+                {companyConfig.coverageAreas[companyConfig.coverageAreas.length - 1]}.
+              </li>
+              <li>
+                Brindar orientación técnica sobre calibres, medidas y sistemas de construcción
+                ligera.
+              </li>
+              <li>
+                Emitir comprobantes fiscales (CFDI) cuando el cliente lo solicite expresamente.
+              </li>
+            </ul>
+            <p class="m-0 text-[var(--color-text-muted)]">
+              No utilizamos sus datos para finalidades secundarias de mercadotecnia automatizada ni
+              los vendemos, rentamos o transferimos a terceros con fines publicitarios. Únicamente
+              podrán compartirse con autoridades competentes cuando exista un requerimiento legal
+              fundado y motivado.
+            </p>
+          </section>
+
+          <section
+            id="analitica-terceros"
+            class="scroll-mt-28 p-5 sm:p-6 border border-[var(--color-border)] space-y-3"
+          >
+            <h2 class="m-0 text-base sm:text-lg font-bold text-[var(--color-brand-primary)]">
+              4. Analítica web, ausencia de cookies publicitarias y servicios externos
+            </h2>
+            <p class="m-0 text-[var(--color-text-muted)]">
+              Este sitio web opera sin cookies de rastreo publicitario ni perfiles individuales de
+              navegación. Para medir el rendimiento general del catálogo, el sitio emplea analítica
+              agregada y anónima sin cookies (Cloudflare Web Analytics).
+            </p>
+            <p class="m-0 text-[var(--color-text-muted)]">
+              Al interactuar con el mapa incrustado de Google Maps o al acceder voluntariamente a
+              enlaces externos hacia WhatsApp o Facebook, el tratamiento de datos dentro de dichas
+              plataformas se rige por las políticas de privacidad de sus respectivos proveedores.
+            </p>
+          </section>
+
+          <section
+            id="derechos-arco"
+            class="scroll-mt-28 p-5 sm:p-6 border border-[var(--color-border)] space-y-3"
+          >
+            <h2 class="m-0 text-base sm:text-lg font-bold text-[var(--color-brand-primary)]">
+              5. Medios para limitar el uso o divulgación y ejercicio de Derechos ARCO
+            </h2>
+            <p class="m-0">
+              Usted tiene derecho a conocer qué datos personales tenemos de usted, para qué los
+              utilizamos y las condiciones de su uso (<strong>Acceso</strong>), solicitar la
+              corrección de información inexacta o desactualizada (<strong>Rectificación</strong>),
+              pedir su eliminación de nuestros registros (<strong>Cancelación</strong>) u oponerse a
+              su uso para fines específicos (<strong>Oposición</strong>), así como revocar su
+              consentimiento o limitar el uso y divulgación de sus datos.
+            </p>
+            <p class="m-0 text-[var(--color-text-muted)]">
+              El ejercicio de estos derechos es gratuito y puede solicitarse directamente en nuestra
+              sucursal en {companyConfig.address.full}, en nuestro horario de atención (
+              {companyConfig.businessHours}), o comunicándose al teléfono oficial de atención{' '}
+              <a
+                href={companyConfig.contact.phoneHref}
+                class="font-bold text-[var(--color-brand-primary)] underline"
+              >
+                {companyConfig.contact.phoneDisplay}
+              </a>.
+            </p>
+            <p class="m-0 font-semibold text-[var(--color-text)]">
+              Para procesar su solicitud deberá proporcionar:
+            </p>
+            <ul class="m-0 pl-5 space-y-1.5 text-[var(--color-text-muted)]">
+              <li>Nombre completo del titular y medio de contacto para comunicar la respuesta.</li>
+              <li>
+                Copia o exhibición de identificación oficial vigente (y, en caso de actuar mediante
+                representante, documento que acredite dicha representación).
+              </li>
+              <li>
+                Descripción clara y precisa de los datos personales y del derecho que desea ejercer
+                (acompañando documentación soporte en caso de rectificación).
+              </li>
+            </ul>
+            <p class="m-0 text-[var(--color-text-muted)]">
+              Comunicaremos nuestra determinación en un plazo máximo de{' '}
+              <strong>20 días hábiles</strong> contados a partir de la recepción de la solicitud completa
+              y, de resultar procedente, la haremos efectiva dentro de los{' '}
+              <strong>15 días hábiles</strong> siguientes. Adicionalmente, puede inscribirse en el Registro
+              Público para Evitar Publicidad (REPEP) administrado por PROFECO. Si considera que su derecho
+              a la protección de datos ha sido vulnerado, puede acudir ante la Secretaría Anticorrupción
+              y Buen Gobierno.
+            </p>
+          </section>
+
+          <section
+            id="cambios-aviso"
+            class="scroll-mt-28 p-5 sm:p-6 border border-[var(--color-border)] space-y-3"
+          >
+            <h2 class="m-0 text-base sm:text-lg font-bold text-[var(--color-brand-primary)]">
+              6. Avisos sobre información técnica y cambios al aviso
+            </h2>
+            <p class="m-0 text-[var(--color-text-muted)]">
+              Las imágenes mostradas en el catálogo son de carácter ilustrativo, las existencias y
+              cotizaciones están sujetas a confirmación con un asesor y las fichas técnicas
+              descargables pertenecen a sus respectivos fabricantes.
+            </p>
+            <p class="m-0 text-[var(--color-text-muted)]">
+              Cualquier modificación o actualización a este Aviso de Privacidad se publicará
+              directamente en esta misma dirección web indicando su fecha de actualización.
+            </p>
+            <p class="m-0 font-semibold text-[var(--color-text)]">
+              Última actualización: diciembre de 2026.
+            </p>
+          </section>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <Button variant="primary" size="md" href="/">
+              <span>Volver al Inicio</span>
+            </Button>
+            <Button variant="secondary" size="md" href="/materiales">
+              <span>Explorar Catálogo</span>
+            </Button>
+          </div>
+        </article>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

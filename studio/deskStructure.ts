@@ -102,7 +102,7 @@ export const deskStructure: StructureResolver = (S) =>
             ]),
         ),
       S.listItem()
-        .title('Portafolio de Obras (2026+)')
+        .title('Portafolio de Obras (2025+)')
         .schemaType('projectWork')
         .child(S.documentTypeList('projectWork').title('Obras realizadas').apiVersion(API_VERSION)),
       S.divider(),

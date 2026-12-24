@@ -7,18 +7,19 @@ import fotoTienda from '../../assets/hero/foto_tienda.png';
 import BrandIcons from '../../components/ui/BrandIcons.astro';
 import Button from '../../components/ui/Button.astro';
 import Container from '../../components/ui/Container.astro';
-import { buildShippingQuoteWhatsAppUrl, buildWhatsAppUrl } from '../catalog/utils/whatsapp';
+import {
+  buildGeneralQuoteWhatsAppUrl,
+  buildInstallationQuoteWhatsAppUrl,
+  buildShippingQuoteWhatsAppUrl,
+} from '../catalog/utils/whatsapp';
 
-const generalWhatsAppUrl = buildWhatsAppUrl();
+const generalWhatsAppUrl = buildGeneralQuoteWhatsAppUrl();
 const shippingWhatsAppUrl = buildShippingQuoteWhatsAppUrl();
-const installationWhatsAppUrl = buildWhatsAppUrl(
-  'Hola, me gustaría cotizar materiales e instalación profesional para un proyecto en Mérida.',
-);
+const installationWhatsAppUrl = buildInstallationQuoteWhatsAppUrl();
 
 const slides = [
   {
     id: 'slide-materiales',
-    overline: 'Suministro Industrial · Mérida, Yucatán',
     title: 'Materiales para construcción ligera en Mérida',
     description:
       'Paneles de yeso y cemento, perfiles galvanizados, compuestos, plafones y tornillería listos para obra residencial, comercial e industrial.',
@@ -41,7 +42,6 @@ const slides = [
   },
   {
     id: 'slide-cobertura',
-    overline: 'Logística Regional en el Sureste',
     title: 'Envíos a toda la Península de Yucatán',
     description:
       'Coordinamos entregas de material para proyectos, contratistas y desarrollos en Yucatán, Campeche, Quintana Roo y Tabasco.',
@@ -64,7 +64,6 @@ const slides = [
   },
   {
     id: 'slide-instalacion',
-    overline: 'Soluciones y Ejecución en Obra',
     title: 'Venta de material e instalación profesional en Mérida',
     description:
       'Ejecución especializada de plafones, muros divisorios y asesoría técnica directa para calcular y abastecer tu proyecto.',
@@ -125,11 +124,7 @@ const slides = [
 
             <Container class="relative z-10 pt-10 pb-20 lg:py-16">
               <div class="max-w-2xl space-y-4">
-                <p class="m-0 pl-3 border-l-[3px] border-[var(--color-brand-accent-rule)] text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--color-text-inverse-muted)]">
-                  {slide.overline}
-                </p>
-
-                <HeadingTag class="m-0 text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-tight text-[var(--color-text-inverse)]">
+                <HeadingTag class="m-0 pl-4 border-l-[3px] border-[var(--color-brand-accent-rule)] text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-tight text-[var(--color-text-inverse)]">
                   {slide.title}
                 </HeadingTag>
 
@@ -137,7 +132,7 @@ const slides = [
                   {slide.description}
                 </p>
 
-                <div class="pt-2 flex flex-wrap items-center gap-3">
+                <div class="pt-1 flex flex-wrap items-center gap-3">
                   <Button variant={slide.primaryCta.variant} size="lg" href={slide.primaryCta.href}>
                     {slide.primaryCta.isWhatsApp && <BrandIcons brand="whatsapp" size={20} />}
                     <span>{slide.primaryCta.label}</span>

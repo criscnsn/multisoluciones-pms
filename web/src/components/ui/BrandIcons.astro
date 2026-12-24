@@ -17,6 +17,7 @@ const { brand, size = 18, class: className = '' } = Astro.props;
   brand === 'whatsapp' && (
     <img
       src={logoWhatsAppWhite.src}
+      loading="lazy"
       width={size}
       height={size}
       alt=""
@@ -31,6 +32,7 @@ const { brand, size = 18, class: className = '' } = Astro.props;
   brand === 'google-maps' && (
     <img
       src={logoGoogleMaps.src}
+      loading="lazy"
       width={size}
       height={size}
       alt=""

@@ -3,10 +3,10 @@ import BrandIcons from '../components/ui/BrandIcons.astro';
 import Button from '../components/ui/Button.astro';
 import Container from '../components/ui/Container.astro';
 import { companyConfig } from '../config/company';
-import { buildWhatsAppUrl } from '../features/catalog/utils/whatsapp';
+import { buildGeneralQuoteWhatsAppUrl } from '../features/catalog/utils/whatsapp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const whatsappQuoteUrl = buildWhatsAppUrl();
+const whatsappQuoteUrl = buildGeneralQuoteWhatsAppUrl();
 ---
 
 <BaseLayout
@@ -17,13 +17,10 @@ const whatsappQuoteUrl = buildWhatsAppUrl();
   <section class="w-full py-[var(--section-padding-y)] bg-[var(--color-surface)]">
     <Container>
       <div class="max-w-xl border-l-[3px] border-[var(--color-brand-accent-rule)] pl-5 space-y-4">
-        <p class="m-0 text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">
-          Error 404
-        </p>
         <h1
           class="m-0 text-2xl sm:text-4xl font-bold leading-tight text-[var(--color-brand-primary)]"
         >
-          Página no encontrada
+          Error 404: Página no encontrada
         </h1>
         <p class="m-0 text-sm sm:text-base leading-relaxed text-[var(--color-text-muted)]">
           La dirección que intentaste abrir no existe o corresponde a una sección que aún estamos

@@ -3,39 +3,38 @@ import BrandIcons from '../../components/ui/BrandIcons.astro';
 import Button from '../../components/ui/Button.astro';
 import Container from '../../components/ui/Container.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
+import { companyConfig } from '../../config/company';
 import { buildShippingQuoteWhatsAppUrl } from '../catalog/utils/whatsapp';
 
 interface CoverageZone {
   state: string;
-  tag: string;
   detail: string;
 }
 
 const zones: CoverageZone[] = [
   {
     state: 'Yucatán',
-    tag: 'Sucursal en Mérida',
-    detail: 'Entrega local inmediata en Mérida, zona metropolitana y municipios del estado.',
+    detail: 'Sucursal matriz en Mérida, entrega en zona metropolitana y municipios del estado.',
   },
   {
     state: 'Campeche',
-    tag: 'Ruta Peninsular',
     detail:
       'Envíos programados de material por volumen para obra comercial, pública y residencial.',
   },
   {
     state: 'Quintana Roo',
-    tag: 'Cancún y Riviera',
     detail: 'Abastecimiento continuo hacia Cancún, Playa del Carmen, Tulum y zona hotelera.',
   },
   {
     state: 'Tabasco',
-    tag: 'Alcance Sureste',
     detail: 'Coordinación logística para proyectos constructivos y distribuidores regionales.',
   },
 ];
 
-const shippingWhatsAppUrl = buildShippingQuoteWhatsAppUrl();
+const quickDestinations = companyConfig.shippingQuickDestinations.map((destination) => ({
+  label: destination,
+  href: buildShippingQuoteWhatsAppUrl(destination),
+}));
 ---
 
 <section
@@ -46,7 +45,6 @@ const shippingWhatsAppUrl = buildShippingQuoteWhatsAppUrl();
   <Container>
     <div id="heading-cobertura">
       <SectionHeader
-        eyebrow="Logística y Distribución"
         title="Cobertura Peninsular de Envíos"
         subtitle="Desde nuestra sucursal en Mérida coordinamos entregas de materiales de construcción ligera hacia cuatro estados del sureste."
       />
@@ -57,33 +55,40 @@ const shippingWhatsAppUrl = buildShippingQuoteWhatsAppUrl();
     >
       {
         zones.map((zone) => (
-          <div class="flex flex-col justify-between p-4 sm:p-6 lg:p-7 border-r border-b border-[var(--color-border)]">
-            <div class="space-y-2">
-              <p class="m-0 text-[0.7rem] sm:text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-                {zone.tag}
-              </p>
-              <h3 class="m-0 text-base sm:text-xl font-bold text-[var(--color-brand-primary)]">
-                {zone.state}
-              </h3>
-              <p class="m-0 text-xs sm:text-sm leading-relaxed text-[var(--color-text-muted)]">
-                {zone.detail}
-              </p>
-            </div>
+          <div class="flex flex-col justify-start p-4 sm:p-6 border-r border-b border-[var(--color-border)] space-y-1.5">
+            <h3 class="m-0 text-base sm:text-xl font-bold text-[var(--color-brand-primary)]">
+              {zone.state}
+            </h3>
+            <p class="m-0 text-xs sm:text-sm leading-relaxed text-[var(--color-text-muted)]">
+              {zone.detail}
+            </p>
           </div>
         ))
       }
     </div>
 
-    <div class="mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <p class="m-0 text-sm text-[var(--color-text-muted)] max-w-2xl">
-        ¿Requieres envío de paneles, perfiles o compuestos fuera de Mérida? Indica tu municipio y
-        volumen requerido para cotizar flete y tiempos de entrega.
+    <!-- Selector rápido de envío por destino hacia WhatsApp personalizado -->
+    <div
+      class="mt-5 p-4 sm:p-5 bg-[var(--color-surface)] border border-[var(--color-border)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5"
+    >
+      <p class="m-0 text-sm sm:text-base font-bold text-[var(--color-brand-primary)]">
+        Quiero cotizar un envío a:
       </p>
-      <div class="shrink-0">
-        <Button variant="whatsapp" size="lg" href={shippingWhatsAppUrl}>
-          <BrandIcons brand="whatsapp" size={20} />
-          <span>Cotizar logística de envío</span>
-        </Button>
+
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
+        {
+          quickDestinations.map((dest) => (
+            <Button
+              variant="whatsapp"
+              size="md"
+              href={dest.href}
+              ariaLabel={`Cotizar envío a ${dest.label} por WhatsApp`}
+            >
+              <BrandIcons brand="whatsapp" size={18} />
+              <span>{dest.label}</span>
+            </Button>
+          ))
+        }
       </div>
     </div>
   </Container>

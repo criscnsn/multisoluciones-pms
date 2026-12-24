@@ -1,0 +1,113 @@
+---
+import BrandIcons from '../../components/ui/BrandIcons.astro';
+import Button from '../../components/ui/Button.astro';
+import Container from '../../components/ui/Container.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import { buildInstallationQuoteWhatsAppUrl } from '../catalog/utils/whatsapp';
+
+interface WorkPlaceholderItem {
+  slotLabel: string;
+  title: string;
+  placeholderNote: string;
+  scopeHint: string;
+}
+
+const workPlaceholders: WorkPlaceholderItem[] = [
+  {
+    slotLabel: 'Espacio reservado 01',
+    title: 'Plafones y Techos Ligeros',
+    placeholderNote:
+      'Espacio destinado para fotografía de obra terminada o presentación de servicio de plafones lisos, registrables y cajillos.',
+    scopeHint: 'Registro preparado para proyectos 2025 en adelante (hogar, comercio u obra).',
+  },
+  {
+    slotLabel: 'Espacio reservado 02',
+    title: 'Muros Divisorios y Forros',
+    placeholderNote:
+      'Espacio destinado para mostrar trabajos ejecutados o soluciones en muros de tablaroca, divisiones interiores y recubrimientos.',
+    scopeHint:
+      'Disponible tanto para construcciones particulares como para proyectos de mayor escala.',
+  },
+  {
+    slotLabel: 'Espacio reservado 03',
+    title: 'Diseño de Interiores y Proyectos',
+    placeholderNote:
+      'Espacio destinado para ficha destacada del portafolio (galería, planos y alcance) o servicios especiales a medida.',
+    scopeHint:
+      'Contenido final pendiente de confirmación entre portafolio de obras y catálogo de servicios.',
+  },
+];
+
+const projectWhatsAppUrl = buildInstallationQuoteWhatsAppUrl();
+---
+
+<section
+  aria-labelledby="heading-obras"
+  class="w-full bg-[var(--color-surface-muted)] py-[var(--section-padding-y)] border-b border-[var(--color-border)]"
+>
+  <Container>
+    <div id="heading-obras">
+      <SectionHeader
+        title="Trabajos e Instalaciones"
+        subtitle="Sección preparada para integrar obras ejecutadas (desde 2025 en adelante) y servicios de instalación en muros, plafones y espacios interiores."
+      >
+        <a
+          slot="action"
+          href="/obras"
+          class="inline-flex items-center gap-1.5 min-h-[var(--touch-min)] text-sm font-bold text-[var(--color-brand-primary)] no-underline hover:underline"
+        >
+          <span>Ver sección de obras</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </SectionHeader>
+    </div>
+
+    <div
+      class="mt-5 grid grid-cols-1 md:grid-cols-3 border-t border-l border-[var(--color-border)] bg-[var(--color-surface)]"
+    >
+      {
+        workPlaceholders.map((item) => (
+          <article class="flex flex-col justify-between gap-4 p-5 sm:p-6 border-r border-b border-[var(--color-border)]">
+            <div class="space-y-4">
+              {/* Marcador visual limpio sin imágenes rotas ni fotos de stock falsas */}
+              <div
+                class="w-full aspect-[16/10] bg-[var(--color-surface-muted)] border border-dashed border-[var(--color-border)] p-4 flex flex-col items-center justify-center text-center gap-1"
+                aria-hidden="true"
+              >
+                <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-brand-primary)]">
+                  {item.slotLabel}
+                </span>
+                <span class="text-xs text-[var(--color-text-muted)]">
+                  Fotografía de obra o servicio por definir
+                </span>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="m-0 text-lg font-bold text-[var(--color-brand-primary)]">
+                  {item.title}
+                </h3>
+                <p class="m-0 text-sm leading-relaxed text-[var(--color-text)]">
+                  {item.placeholderNote}
+                </p>
+              </div>
+            </div>
+
+            <p class="m-0 pt-3 border-t border-[var(--color-border)] text-xs text-[var(--color-text-muted)]">
+              {item.scopeHint}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <Button variant="secondary" size="lg" href="/obras">
+        <span>Explorar portafolio de obras</span>
+      </Button>
+      <Button variant="whatsapp" size="lg" href={projectWhatsAppUrl}>
+        <BrandIcons brand="whatsapp" size={20} />
+        <span>Cotizar proyecto o instalación</span>
+      </Button>
+    </div>
+  </Container>
+</section>

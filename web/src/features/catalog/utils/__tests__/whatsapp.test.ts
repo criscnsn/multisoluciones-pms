@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { companyConfig } from '../../../../config/company';
 import {
+  buildBranchPickupWhatsAppUrl,
+  buildGeneralQuoteWhatsAppUrl,
+  buildInstallationQuoteWhatsAppUrl,
   buildProductQuoteWhatsAppUrl,
   buildShippingQuoteWhatsAppUrl,
   buildWhatsAppUrl,
 } from '../whatsapp';
 
-describe('Generador seguro de enlaces de WhatsApp (RF-03 / RNF-10)', () => {
+describe('Generador seguro y centralizado de enlaces de WhatsApp (RF-03 / RNF-10)', () => {
   it('usa exclusivamente el número único principal de cotizaciones configurado', () => {
-    const url = buildWhatsAppUrl();
+    const url = buildGeneralQuoteWhatsAppUrl();
     expect(url.startsWith(`https://wa.me/${companyConfig.contact.whatsappMainE164}?text=`)).toBe(
       true,
     );
@@ -36,7 +39,6 @@ describe('Generador seguro de enlaces de WhatsApp (RF-03 / RNF-10)', () => {
     });
 
     const parsed = new URL(url);
-    // Solo debe existir un único parámetro query llamado "text" y ningún hash
     expect(Array.from(parsed.searchParams.keys())).toEqual(['text']);
     expect(parsed.hash).toBe('');
     expect(parsed.searchParams.get('text')).toContain(maliciousInput);
@@ -48,11 +50,23 @@ describe('Generador seguro de enlaces de WhatsApp (RF-03 / RNF-10)', () => {
     expect(parsed.searchParams.get('text')).toContain('solicitar una cotización');
   });
 
-  it('construye enlaces contextuales para envíos peninsulares', () => {
-    const url = buildShippingQuoteWhatsAppUrl('Quintana Roo');
-    const parsed = new URL(url);
-    expect(parsed.searchParams.get('text')).toBe(
-      'Hola, me gustaría cotizar materiales con envío a Quintana Roo.',
-    );
+  it('construye mensajes personalizados para cada destino rápido (Yucatán, Campeche, Cancún, Tabasco)', () => {
+    const yucatan = new URL(buildShippingQuoteWhatsAppUrl('Yucatán')).searchParams.get('text');
+    const campeche = new URL(buildShippingQuoteWhatsAppUrl('Campeche')).searchParams.get('text');
+    const cancun = new URL(buildShippingQuoteWhatsAppUrl('Cancún')).searchParams.get('text');
+    const tabasco = new URL(buildShippingQuoteWhatsAppUrl('Tabasco')).searchParams.get('text');
+
+    expect(yucatan).toContain('dentro de Yucatán');
+    expect(campeche).toContain('hacia Campeche');
+    expect(cancun).toContain('hacia Cancún / Quintana Roo');
+    expect(tabasco).toContain('hacia Tabasco');
+  });
+
+  it('provee generadores centralizados para instalación y recolección en sucursal', () => {
+    const installText = new URL(buildInstallationQuoteWhatsAppUrl()).searchParams.get('text');
+    const pickupText = new URL(buildBranchPickupWhatsAppUrl()).searchParams.get('text');
+
+    expect(installText).toContain('instalación');
+    expect(pickupText).toContain('recoger a sucursal');
   });
 });

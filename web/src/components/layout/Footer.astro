@@ -2,12 +2,12 @@
 import { Image } from 'astro:assets';
 import logoHeader from '../../assets/logo-mpms-header.png';
 import { companyConfig } from '../../config/company';
-import { buildWhatsAppUrl } from '../../features/catalog/utils/whatsapp';
+import { buildGeneralQuoteWhatsAppUrl } from '../../features/catalog/utils/whatsapp';
 import BrandIcons from '../ui/BrandIcons.astro';
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 
-const whatsappUrl = buildWhatsAppUrl();
+const whatsappUrl = buildGeneralQuoteWhatsAppUrl();
 const currentYear = new Date().getFullYear();
 ---
 
@@ -127,8 +127,7 @@ const currentYear = new Date().getFullYear();
             ))
           }
         </p>
-        <!-- TODO(Bloque 1C): Mover id="ubicacion" a LocationSection.astro al construir la sección de mapa -->
-        <p id="ubicacion" class="m-0 scroll-mt-28">
+        <p class="m-0">
           <strong class="text-[var(--color-text-inverse)]">Sucursal Mérida:</strong><br />
           {companyConfig.address.full}
         </p>
