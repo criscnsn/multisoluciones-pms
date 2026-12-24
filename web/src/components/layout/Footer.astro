@@ -12,7 +12,6 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer
-  id="contacto"
   class="mt-auto w-full scroll-mt-24 bg-[var(--color-surface-dark)] text-[var(--color-text-inverse)] border-t-[3px] border-[var(--color-brand-accent-rule)]"
 >
   <Container class="py-10 lg:py-12">
@@ -43,7 +42,7 @@ const currentYear = new Date().getFullYear();
         <h2
           class="m-0 mb-3 pb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-text-inverse)] border-b border-[var(--color-border-on-dark)]"
         >
-          Navegación
+          Menú
         </h2>
         <ul class="m-0 p-0 list-none flex flex-col gap-1">
           <li>
@@ -91,7 +90,7 @@ const currentYear = new Date().getFullYear();
               href="/#ubicacion"
               class="inline-flex items-center min-h-9 text-sm text-[var(--color-text-inverse-muted)] no-underline hover:text-[var(--color-text-inverse)] hover:underline"
             >
-              Ubicación en Mérida
+              Ubicación
             </a>
           </li>
           <li>
@@ -128,13 +127,13 @@ const currentYear = new Date().getFullYear();
           }
         </p>
         <p class="m-0">
-          <strong class="text-[var(--color-text-inverse)]">Sucursal Mérida:</strong><br />
+          <strong class="text-[var(--color-text-inverse)]">Sucursal:</strong><br />
           {companyConfig.address.full}
         </p>
       </div>
 
       <!-- Columna 4: Contacto directo -->
-      <div class="space-y-3 text-sm text-[var(--color-text-inverse-muted)]">
+      <div id="contacto" class="space-y-3 text-sm text-[var(--color-text-inverse-muted)]">
         <h2
           class="m-0 mb-3 pb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-text-inverse)] border-b border-[var(--color-border-on-dark)]"
         >
