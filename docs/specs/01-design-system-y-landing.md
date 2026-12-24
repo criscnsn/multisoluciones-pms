@@ -28,6 +28,10 @@ Extraídos directamente de `web/public/logo_mpms.png` y de las plataformas exter
 - Reglas base de `global.css` encapsuladas en `@layer base` para no interferir con las utilidades `flex` y `grid` de Tailwind CSS v4.
 - Prohibición estricta del carácter raya larga (*em-dash*, `U+2014`) en textos visibles, títulos, `aria-label`, breadcrumbs y documentación.
 - `border-radius: 0px` (`--radius-none`) en botones, menús, contenedores, indicadores del carrusel y retículas; 3 estados explícitos (`base`, `:hover`, `:active`) y área táctil mínima de `44x44px`.
+- **Personalidad Industrial y Plano Técnico:**
+  - Retículas milimétricas `24px x 24px` en CSS puro (`.bg-blueprint-light` y `.bg-blueprint-dark` con opacidad `<= 5%`, `0 KB` de imágenes).
+  - Tarjetas de categoría en formato **Opción A (celda a sangre)**: listas para recibir `image?: ImageMetadata` con velo oscuro inferior y zoom sutil, respaldadas por superficie oscura `.bg-blueprint-dark`, cotas técnicas reales en `font-mono tabular-nums` (`1.22 x 2.44 m`, `Cal. 26 · 22 · 20`, etc.) y respuesta mecánica seca (`4px` de barra roja inferior y `4px` en flecha).
+  - Alternancia de ritmo entre bandas de portada: Hero fotográfico oscuro -> Categorías sobre blanco con retícula oscura -> Cobertura Peninsular oscura (`.bg-blueprint-dark`) -> Marcas sobre blanco -> Trabajos e Instalaciones sobre gris técnico (`.bg-blueprint-light`) -> Ubicación sobre blanco con marco estructural firme alrededor de Google Maps.
 
 ### 2.3. Datos Reales de Contacto y Mensajería Centralizada (`company.ts` y `whatsapp.ts`)
 - **WhatsApp y teléfono único de cotizaciones:** `+52 999 570 6673` (`529995706673`). Todos los mensajes contextuales (consulta general, producto específico, envío por destino a Yucatán/Campeche/Cancún/Tabasco, proyecto de instalación y recolección en sucursal) viven centralizados exclusivamente en `web/src/features/catalog/utils/whatsapp.ts` (ningún componente `.astro` define textos sueltos de WhatsApp).

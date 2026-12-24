@@ -4,6 +4,24 @@ Todos los cambios relevantes de arquitectura, diseño, datos y seguridad de **Mu
 
 ---
 
+## [Fase 1 - Identidad Visual Industrial y Plano Técnico] - 2026-12-23
+### Agregado
+- **Reglas permanentes de Personalidad Industrial (`.agents/skills/mpms-design-system/SKILL.md`):** Documentadas las 6 directrices para todo el proyecto (cero rellenos decorativos `eyebrow` o numeraciones `01..06`, cotas técnicas en `font-mono tabular-nums`, jerarquía de líneas maestras `2px-3px`, retículas arquitectónicas CSS `24px x 24px` con opacidad `<= 5%`, alternancia de ritmo entre bandas claras/grises/oscuras y tarjetas de categoría Opción A con foto a sangre).
+- **Retículas arquitectónicas y velos dedicados en CSS puro (`web/src/styles/tokens.css`, `web/src/styles/global.css`):** Tokens `--color-blueprint-line-light`, `--color-blueprint-line-dark`, `--blueprint-grid-size` (`24px`), `--color-category-fallback-wash` y tokens específicos de velo ligero con ventana central abierta para categorías (`--color-cat-overlay-bottom`, `--color-cat-overlay-mid`, `--color-cat-overlay-clear`, `--color-cat-overlay-top`), junto con las utilerías `.bg-blueprint-light`, `.bg-blueprint-dark` (`0 KB` de imágenes) y contorno `:focus-visible` blanco de alto contraste sobre superficies oscuras.
+- **Imágenes reales de categorías (`web/src/assets/categories/`):** Integrados los 6 banners fotográficos optimizados con `<Image />` de Astro para Paneles, Postes y Perfiles, Plafones, Compuestos, Tornillería y Herramientas.
+
+### Modificado
+- **Tarjetas de Categoría Opción A (`web/src/features/home/CategorySummarySection.astro`):** Rediseño a celdas a sangre (`min-h-[240px] sm:min-h-[260px]`) bajo el título *"Productos Principales"* con línea maestra superior `border-t-2 border-[var(--color-brand-primary)]`, fotografías reales en `<Image />`, velo ligero `.mpms-cat-card__veil` con ventana abierta al centro y contraste en extremos (transición de opacidad en *hover/focus*), zoom `scale-105` (respetando `prefers-reduced-motion`), respaldo `.bg-blueprint-dark`, cotas reales de obra en `font-mono` en la esquina superior izquierda, marca de escuadra y barra roja mecánica inferior de `4px`.
+- **Contraste de ritmo y peso estructural en Landing Page y páginas internas:**
+  - `SectionHeader.astro`: soporte `inverse?: boolean` para encabezados blancos nítidos sobre bandas oscuras sin pre-subtítulos `eyebrow`.
+  - `CoverageSection.astro`: banda oscura (`--color-surface-dark` + `.bg-blueprint-dark`) con línea superior roja de `2px`, divisores `--color-border-on-dark`, textos ajustados de cobertura hacia 4 estados del sureste (incluyendo Villahermosa), índices contextuales en `font-mono` (`MÉRIDA Y MUNICIPIOS`, `ENVÍO PROGRAMADO`, `RIVIERA Y CANCÚN`, `COBERTURA SURESTE`) y barra inferior de alto contraste con los 4 botones verdes de WhatsApp.
+  - `BrandsSection.astro`: línea superior maestra `border-t-2 border-[var(--color-brand-primary)]` en la retícula de marcas manteniendo intacto el bloque destacado azul de Panel Rey.
+  - `WorksPreviewSection.astro` y `sobre-nosotros.astro`: superficie gris técnica (`--color-surface-muted` + `.bg-blueprint-light`), línea superior maestra de `2px`, cotas técnicas en `font-mono` sin numeración decorativa y filete izquierdo rojo de `3px` en los encuadres de obra/enfoque.
+  - `LocationSection.astro`: marco estructural firme (`border border-[var(--color-border-strong)]` + `border-t-2 border-[var(--color-brand-primary)]`) integrando el panel de mostrador y el `iframe` de Google Maps.
+- **Ajustes de textos y anclas (`Footer.astro`, `HeroCarousel.astro`):** Reubicado el ancla `id="contacto"` directamente a la columna de contacto en el Footer, simplificadas las etiquetas (*Menú*, *Ubicación*, *Sucursal*) y actualizada la mención de cobertura a Villahermosa en el carrusel principal.
+
+---
+
 ## [Fase 1 - Bloque 1C] - 2026-12-23
 ### Agregado
 - **Sección de Obras en Portada (`web/src/features/home/WorksPreviewSection.astro`):** 3 espacios reservados limpios con marcadores visuales (*placeholders*) indicando dónde irán obras ejecutadas o servicios de instalación (plafones, muros divisorios y diseño de interiores) sin fotos falsas de stock.
